@@ -1,6 +1,6 @@
 # Dokumentáció
 
-A Munkafolyamat-motor műszaki dokumentációja. Minden dokumentum a rendszer aktuális működését írja le.
+A Munkafolyamat-motor műszaki dokumentációja. A dokumentumok a rendszer aktuális működését írják le, a terheléses teszt egy adott napi mérés eredménye.
 
 | Dokumentum | Tartalom |
 | --- | --- |
@@ -19,6 +19,7 @@ A Munkafolyamat-motor műszaki dokumentációja. Minden dokumentum a rendszer ak
 | [PARHUZAMOS-SZEREPEK.md](PARHUZAMOS-SZEREPEK.md) | Párhuzamos szerepek egy munkafolyamat-állapotban |
 | [OLVASOTTSAG-KOVETES.md](OLVASOTTSAG-KOVETES.md) | Olvasottság és változáskiemelés |
 | [URLAPEPITO-KAPCSOLODAS.md](URLAPEPITO-KAPCSOLODAS.md) | A beágyazott űrlapépítő kapcsolódása az alkalmazáshoz |
+| [TERHELESES-TESZT.md](TERHELESES-TESZT.md) | Terheléses mérés 50–300 egyidejű felhasználóval, a teljesítményjavítás előtt és után (2026. december 28.) |
 
 További leírások a kód mellett:
 
