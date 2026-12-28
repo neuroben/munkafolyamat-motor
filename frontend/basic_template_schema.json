@@ -1,0 +1,92 @@
+{
+  "roles": [
+    {
+      "roleName": "Beadó",
+      "displayName": "Beadó",
+      "cardinality": "single",
+      "required": true
+    },
+    {
+      "roleName": "Felettes vezető",
+      "displayName": "Főnök",
+      "cardinality": "single",
+      "required": true
+    },
+    {
+      "roleName": "Pénzügy",
+      "displayName": "Pénzügyes kolléga",
+      "cardinality": "single",
+      "required": true
+    },
+    {
+      "roleName": "Magas vezető",
+      "displayName": "Nagy főnök",
+      "cardinality": "single",
+      "required": true
+    }
+  ],
+  "schema_json": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "title": "Név",
+        "type": "string"
+      },
+      "where": {
+        "title": "Hova",
+        "type": "string"
+      },
+      "when": {
+        "title": "Mikor",
+        "type": "string"
+      },
+      "price": {
+        "title": "Összeg(Ft)",
+        "type": "string"
+      }
+    },
+    "title": "Utazási kérelem tesz",
+    "dependencies": {},
+    "required": [
+      "name",
+      "where",
+      "when",
+      "price"
+    ]
+  },
+  "ui_schema_json": {
+    "name": {},
+    "where": {},
+    "when": {},
+    "price": {},
+    "ui:order": [
+      "name",
+      "where",
+      "when",
+      "price"
+    ],
+    "definitions": {}
+  },
+  "states": [
+    {
+      "index": 0,
+      "name": "Draft",
+      "actor": ""
+    },
+    {
+      "index": 1,
+      "name": "Fönök  jóváhagyása",
+      "actor": ""
+    },
+    {
+      "index": 2,
+      "name": "Pénzügyi jóváhagyás",
+      "actor": ""
+    },
+    {
+      "index": 3,
+      "name": "Nagyfőnök jóváhagyása",
+      "actor": ""
+    }
+  ]
+}

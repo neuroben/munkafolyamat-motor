@@ -1,0 +1,6 @@
+pysaml2>=7,<8
+Flask>=3,<4
+PyJWT>=2,<3
+lxml>=5,<7
+gunicorn>=22,<24
+cryptography>=42

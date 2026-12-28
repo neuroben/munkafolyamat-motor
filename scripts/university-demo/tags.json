@@ -1,0 +1,175 @@
+[
+  {
+    "type": "group",
+    "slug": "hr",
+    "name": "HR",
+    "members": [
+      "anna",
+      "judit",
+      "csilla"
+    ]
+  },
+  {
+    "type": "group",
+    "slug": "hr-ugyintezok",
+    "name": "HR-ügyintézők",
+    "members": [
+      "anna",
+      "judit"
+    ]
+  },
+  {
+    "type": "group",
+    "slug": "vezetok",
+    "name": "Vezetők",
+    "members": [
+      "bela",
+      "laszlo",
+      "sandor",
+      "zoltan"
+    ]
+  },
+  {
+    "type": "group",
+    "slug": "penzugy",
+    "name": "Pénzügy",
+    "members": [
+      "monika",
+      "norbert"
+    ]
+  },
+  {
+    "type": "group",
+    "slug": "munkaugy-ber",
+    "name": "Munkaügy és bér",
+    "members": [
+      "katalin"
+    ]
+  },
+  {
+    "type": "group",
+    "slug": "informatika",
+    "name": "Informatika",
+    "members": [
+      "daniel",
+      "peter"
+    ]
+  },
+  {
+    "type": "group",
+    "slug": "tanulmanyi-ugyintezok",
+    "name": "Tanulmányi ügyintézők",
+    "members": [
+      "eszter",
+      "reka"
+    ]
+  },
+  {
+    "type": "group",
+    "slug": "beszerzes",
+    "name": "Beszerzés",
+    "members": [
+      "timea"
+    ]
+  },
+  {
+    "type": "group",
+    "slug": "munkavedelem",
+    "name": "Munkavédelem",
+    "members": [
+      "geza"
+    ]
+  },
+  {
+    "type": "department",
+    "slug": "hr",
+    "name": "Humán erőforrás",
+    "members": [
+      "anna",
+      "csilla",
+      "judit",
+      "katalin"
+    ]
+  },
+  {
+    "type": "department",
+    "slug": "muszaki",
+    "name": "Műszaki Intézet",
+    "members": [
+      "bela",
+      "ferenc",
+      "laszlo",
+      "orsolya",
+      "geza"
+    ]
+  },
+  {
+    "type": "department",
+    "slug": "informatika",
+    "name": "Informatikai Központ",
+    "members": [
+      "daniel",
+      "peter"
+    ]
+  },
+  {
+    "type": "department",
+    "slug": "tanulmanyi",
+    "name": "Tanulmányi Osztály",
+    "members": [
+      "eszter",
+      "reka"
+    ]
+  },
+  {
+    "type": "department",
+    "slug": "gazdasagi",
+    "name": "Gazdasági Igazgatóság",
+    "members": [
+      "monika",
+      "norbert",
+      "sandor",
+      "timea"
+    ]
+  },
+  {
+    "type": "department",
+    "slug": "dekani",
+    "name": "Dékáni Hivatal",
+    "members": [
+      "zoltan"
+    ]
+  },
+  {
+    "type": "project",
+    "slug": "oktatoi-tovabbkepzes",
+    "name": "Oktatói továbbképzés",
+    "members": [
+      "ferenc",
+      "orsolya",
+      "bela",
+      "laszlo",
+      "monika",
+      "norbert",
+      "anna",
+      "judit",
+      "eszter",
+      "reka"
+    ]
+  },
+  {
+    "type": "project",
+    "slug": "egyetemi-beleptetes",
+    "name": "Egyetemi beléptetés",
+    "members": [
+      "anna",
+      "judit",
+      "csilla",
+      "katalin",
+      "daniel",
+      "peter",
+      "geza",
+      "bela"
+    ]
+  }
+]

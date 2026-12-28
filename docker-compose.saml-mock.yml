@@ -1,0 +1,22 @@
+# SAML mock-IdP overlay for local development.
+#
+# Include alongside docker-compose.yml so the containerized API serves SSO
+# (ssoEnabled=true) against the mock IdP. Production must never include
+# this file. The mock-idp/uni-sp services themselves keep
+# `profiles: [saml-mock]` in docker-compose.yml and are started explicitly
+# by name, so this overlay only wires the API side (env + mounts).
+services:
+  api:
+    environment:
+      SAML_ENABLED: ${SAML_ENABLED:-true}
+      SAML_SP_ENTITY_ID: ${SAML_SP_ENTITY_ID:-http://localhost:8088/api/auth/saml/metadata}
+      SAML_SP_ACS_URL: ${SAML_SP_ACS_URL:-http://localhost:8088/api/auth/saml/acs}
+      SAML_SP_METADATA_URL: ${SAML_SP_METADATA_URL:-http://localhost:8088/api/auth/saml/metadata}
+      SAML_IDP_METADATA_PATH: /saml/idp-metadata.xml
+      SAML_SP_PRIVATE_KEY_PATH: /app/.certs-saml/sp.key
+      SAML_SP_CERT_PATH: /app/.certs-saml/sp.crt
+      SAML_JIT_PROVISIONING: ${SAML_JIT_PROVISIONING:-true}
+      SAML_FRONTEND_BASE_URL: ${SAML_FRONTEND_BASE_URL:-http://localhost:8088}
+    volumes:
+      - ./mock-idp/metadata/idp-metadata.xml:/saml/idp-metadata.xml:ro
+      - ./backend/.certs-saml:/app/.certs-saml:ro

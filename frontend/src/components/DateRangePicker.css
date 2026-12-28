@@ -1,0 +1,16 @@
+.date-range { position: relative; min-width: 0; }
+.date-range__trigger { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 36px; padding: 6px 10px; border: 1px solid var(--app-border-strong); border-radius: 7px; background: var(--app-input-bg); color: var(--bs-body-color); font-size: 0.8125rem; text-align: left; }
+.date-range__calendar { position: absolute; top: 100%; right: 0; z-index: 30; width: 296px; max-width: 100%; padding: 12px; margin-top: 8px; border: 1px solid var(--app-border-soft); border-radius: 10px; background: var(--app-page-bg); color: var(--bs-body-color); box-shadow: var(--app-card-shadow); }
+.date-range__navigation { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; font-size: 0.8125rem; font-weight: 600; }
+.date-range__navigation button { border: 0; background: transparent; color: inherit; border-radius: 5px; width: 30px; height: 30px; font-size: 1.25rem; }
+.date-range__weekdays, .date-range__days { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 2px; }
+.date-range__weekdays { margin-bottom: 6px; text-align: center; color: var(--bs-secondary-color); font-size: 0.625rem; }
+.date-range__days button { aspect-ratio: 1; min-width: 0; border: 0; border-radius: 5px; background: transparent; color: inherit; font-size: 0.75rem; }
+.date-range__days button:not(:disabled):is(:hover,.is-in-range) { background: var(--app-soft-bg); color: var(--app-nav-link-hover); }
+.date-range__days button.is-endpoint { background: var(--app-btn-outline-primary-text); color: var(--app-input-bg); }
+.date-range__days button:disabled, .date-range__navigation button:disabled { opacity: 0.35; cursor: not-allowed; }
+.date-range__days button[aria-current='date'] { text-decoration: underline; text-underline-offset: 3px; }
+.date-range__hint { margin: 10px 0 0; color: var(--bs-secondary-color); font-size: 0.75rem; }
+@media (max-width: 575.98px) {
+  .date-range__calendar { position: static; box-shadow: none; }
+}

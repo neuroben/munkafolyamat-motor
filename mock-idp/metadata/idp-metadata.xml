@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<md:EntityDescriptor xmlns:md="urn:oasis:names:tc:SAML:2.0:metadata" xmlns:ds="http://www.w3.org/2000/09/xmldsig#" entityID="http://localhost:8089/simplesaml/saml2/idp/metadata.php">
+  <md:IDPSSODescriptor protocolSupportEnumeration="urn:oasis:names:tc:SAML:2.0:protocol" errorURL="http://localhost:8089/simplesaml/module.php/core/error/ERRORURL_CODE?ts=ERRORURL_TS&amp;rp=ERRORURL_RP&amp;tid=ERRORURL_TID&amp;ctx=ERRORURL_CTX">
+    <md:KeyDescriptor use="signing">
+      <ds:KeyInfo xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
+        <ds:X509Data>
+          <ds:X509Certificate>MIICpzCCAY+gAwIBAgIJAMtG6je0icUKMA0GCSqGSIb3DQEBCwUAMBMxETAPBgNVBAMTCG1vY2staWRwMB4XDTI2MTAxNjA5NTI1NFoXDTI4MTAxNzA5NTI1NFowEzERMA8GA1UEAxMIbW9jay1pZHAwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQC7WefL210acpR35U37bJPIe6LF2LDh6lpt1DkPVSAS8LuN3Lap/oGdyWBdZIq5wvmOwsrJlBXCXDQCG6SBch/3Ch0braSC99SmAV4giduEJ5+F3ESrfy+j22pAPyrS/daoP/anfgrv0k61hsctmNFkJdI7sPFf4GHkdMOSYpUhZXUDVvr7TNEmv01CgovqOaFo1g0H3pMrI+IXo9QC0J887fxX91AZ6eyfXsw/lokEgSKT9IugCts5M7CyNzyGpPDhmFTPTO05Hg2WK91L19FjTy/tbHdFVExVrmgxHSn2aeWqUA+HviWW01bCT12Iea6UfpWgpIey/CXRiKL/ZmpFAgMBAAEwDQYJKoZIhvcNAQELBQADggEBAH1bnsUbDoTuN0ZgQRW2adi6ic/s+ksMUVkjs89onGb1+BJHuixiqVXQoCC7+iJA5qCTvvw5vsuhBI2SfkzHQH9g8MeKkxQhO3x9VtA7gIY/FVPHp0wv4A1TM/bkvq1PND4za8s12ZBwUMsf1uHe0ctL3rTndvfcwvbbwYqiZbGY1YQMhu0TF05/lk3xASs+yyR9fh0LFURuhSqfJaH4owy7yhqyUQOKch4vPpXpQB5gT9qZIt9W0UgrDulhE8HIANuHzqFH5xr/5vUvg/WKSBB9YCb8GSDAW2yWwW5z4ZY+XPdsOMyHxhmRW6dsybm2mofEIbof06/a9kuWgm+u1gU=</ds:X509Certificate>
+        </ds:X509Data>
+      </ds:KeyInfo>
+    </md:KeyDescriptor>
+    <md:KeyDescriptor use="encryption">
+      <ds:KeyInfo xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
+        <ds:X509Data>
+          <ds:X509Certificate>MIICpzCCAY+gAwIBAgIJAMtG6je0icUKMA0GCSqGSIb3DQEBCwUAMBMxETAPBgNVBAMTCG1vY2staWRwMB4XDTI2MTAxNjA5NTI1NFoXDTI4MTAxNzA5NTI1NFowEzERMA8GA1UEAxMIbW9jay1pZHAwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQC7WefL210acpR35U37bJPIe6LF2LDh6lpt1DkPVSAS8LuN3Lap/oGdyWBdZIq5wvmOwsrJlBXCXDQCG6SBch/3Ch0braSC99SmAV4giduEJ5+F3ESrfy+j22pAPyrS/daoP/anfgrv0k61hsctmNFkJdI7sPFf4GHkdMOSYpUhZXUDVvr7TNEmv01CgovqOaFo1g0H3pMrI+IXo9QC0J887fxX91AZ6eyfXsw/lokEgSKT9IugCts5M7CyNzyGpPDhmFTPTO05Hg2WK91L19FjTy/tbHdFVExVrmgxHSn2aeWqUA+HviWW01bCT12Iea6UfpWgpIey/CXRiKL/ZmpFAgMBAAEwDQYJKoZIhvcNAQELBQADggEBAH1bnsUbDoTuN0ZgQRW2adi6ic/s+ksMUVkjs89onGb1+BJHuixiqVXQoCC7+iJA5qCTvvw5vsuhBI2SfkzHQH9g8MeKkxQhO3x9VtA7gIY/FVPHp0wv4A1TM/bkvq1PND4za8s12ZBwUMsf1uHe0ctL3rTndvfcwvbbwYqiZbGY1YQMhu0TF05/lk3xASs+yyR9fh0LFURuhSqfJaH4owy7yhqyUQOKch4vPpXpQB5gT9qZIt9W0UgrDulhE8HIANuHzqFH5xr/5vUvg/WKSBB9YCb8GSDAW2yWwW5z4ZY+XPdsOMyHxhmRW6dsybm2mofEIbof06/a9kuWgm+u1gU=</ds:X509Certificate>
+        </ds:X509Data>
+      </ds:KeyInfo>
+    </md:KeyDescriptor>
+    <md:SingleLogoutService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect" Location="http://localhost:8089/simplesaml/module.php/saml/idp/singleLogout"/>
+    <md:NameIDFormat>urn:oasis:names:tc:SAML:2.0:nameid-format:transient</md:NameIDFormat>
+    <md:SingleSignOnService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect" Location="http://localhost:8089/simplesaml/module.php/saml/idp/singleSignOnService"/>
+  </md:IDPSSODescriptor>
+</md:EntityDescriptor>

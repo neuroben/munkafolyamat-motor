@@ -1,0 +1,200 @@
+[
+  {
+    "login": "anna",
+    "password": "anna1234",
+    "email": "kovacs.anna@demo.hu",
+    "first_name": "Anna",
+    "last_name": "Kovács",
+    "title": "HR-ügyintéző",
+    "department": "Humán erőforrás",
+    "departmentSlug": "hr",
+    "orgId": "DEMO-UNI-ANNA"
+  },
+  {
+    "login": "bela",
+    "password": "bela1234",
+    "email": "nagy.bela@demo.hu",
+    "first_name": "Béla",
+    "last_name": "Nagy",
+    "title": "Tanszékvezető",
+    "department": "Műszaki Intézet",
+    "departmentSlug": "muszaki",
+    "orgId": "DEMO-UNI-BELA"
+  },
+  {
+    "login": "csilla",
+    "password": "csilla1234",
+    "email": "szabo.csilla@demo.hu",
+    "first_name": "Csilla",
+    "last_name": "Szabó",
+    "title": "HR-vezető",
+    "department": "Humán erőforrás",
+    "departmentSlug": "hr",
+    "orgId": "DEMO-UNI-CSILLA"
+  },
+  {
+    "login": "daniel",
+    "password": "daniel1234",
+    "email": "kiss.daniel@demo.hu",
+    "first_name": "Dániel",
+    "last_name": "Kiss",
+    "title": "Rendszergazda",
+    "department": "Informatikai Központ",
+    "departmentSlug": "informatika",
+    "orgId": "DEMO-UNI-DANIEL"
+  },
+  {
+    "login": "eszter",
+    "password": "eszter1234",
+    "email": "toth.eszter@demo.hu",
+    "first_name": "Eszter",
+    "last_name": "Tóth",
+    "title": "Tanulmányi ügyintéző",
+    "department": "Tanulmányi Osztály",
+    "departmentSlug": "tanulmanyi",
+    "orgId": "DEMO-UNI-ESZTER"
+  },
+  {
+    "login": "ferenc",
+    "password": "ferenc1234",
+    "email": "nagy.ferenc@demo.hu",
+    "first_name": "Ferenc",
+    "last_name": "Nagy",
+    "title": "Oktató",
+    "department": "Műszaki Intézet",
+    "departmentSlug": "muszaki",
+    "orgId": "DEMO-UNI-FERENC"
+  },
+  {
+    "login": "judit",
+    "password": "judit1234",
+    "email": "farkas.judit@demo.hu",
+    "first_name": "Judit",
+    "last_name": "Farkas",
+    "title": "HR-ügyintéző",
+    "department": "Humán erőforrás",
+    "departmentSlug": "hr",
+    "orgId": "DEMO-UNI-JUDIT"
+  },
+  {
+    "login": "katalin",
+    "password": "katalin1234",
+    "email": "varga.katalin@demo.hu",
+    "first_name": "Katalin",
+    "last_name": "Varga",
+    "title": "Bérügyintéző",
+    "department": "Humán erőforrás",
+    "departmentSlug": "hr",
+    "orgId": "DEMO-UNI-KATALIN"
+  },
+  {
+    "login": "laszlo",
+    "password": "laszlo1234",
+    "email": "kovacs.laszlo@demo.hu",
+    "first_name": "László",
+    "last_name": "Kovács",
+    "title": "Intézetigazgató",
+    "department": "Műszaki Intézet",
+    "departmentSlug": "muszaki",
+    "orgId": "DEMO-UNI-LASZLO"
+  },
+  {
+    "login": "monika",
+    "password": "monika1234",
+    "email": "balogh.monika@demo.hu",
+    "first_name": "Mónika",
+    "last_name": "Balogh",
+    "title": "Pénzügyi ügyintéző",
+    "department": "Gazdasági Igazgatóság",
+    "departmentSlug": "gazdasagi",
+    "orgId": "DEMO-UNI-MONIKA"
+  },
+  {
+    "login": "norbert",
+    "password": "norbert1234",
+    "email": "molnar.norbert@demo.hu",
+    "first_name": "Norbert",
+    "last_name": "Molnár",
+    "title": "Pénzügyi ügyintéző",
+    "department": "Gazdasági Igazgatóság",
+    "departmentSlug": "gazdasagi",
+    "orgId": "DEMO-UNI-NORBERT"
+  },
+  {
+    "login": "orsolya",
+    "password": "orsolya1234",
+    "email": "nemeth.orsolya@demo.hu",
+    "first_name": "Orsolya",
+    "last_name": "Németh",
+    "title": "Oktató",
+    "department": "Műszaki Intézet",
+    "departmentSlug": "muszaki",
+    "orgId": "DEMO-UNI-ORSOLYA"
+  },
+  {
+    "login": "peter",
+    "password": "peter1234",
+    "email": "takacs.peter@demo.hu",
+    "first_name": "Péter",
+    "last_name": "Takács",
+    "title": "Rendszergazda",
+    "department": "Informatikai Központ",
+    "departmentSlug": "informatika",
+    "orgId": "DEMO-UNI-PETER"
+  },
+  {
+    "login": "reka",
+    "password": "reka1234",
+    "email": "szalai.reka@demo.hu",
+    "first_name": "Réka",
+    "last_name": "Szalai",
+    "title": "Tanulmányi ügyintéző",
+    "department": "Tanulmányi Osztály",
+    "departmentSlug": "tanulmanyi",
+    "orgId": "DEMO-UNI-REKA"
+  },
+  {
+    "login": "sandor",
+    "password": "sandor1234",
+    "email": "horvath.sandor@demo.hu",
+    "first_name": "Sándor",
+    "last_name": "Horváth",
+    "title": "Gazdasági vezető",
+    "department": "Gazdasági Igazgatóság",
+    "departmentSlug": "gazdasagi",
+    "orgId": "DEMO-UNI-SANDOR"
+  },
+  {
+    "login": "timea",
+    "password": "timea1234",
+    "email": "lakatos.timea@demo.hu",
+    "first_name": "Tímea",
+    "last_name": "Lakatos",
+    "title": "Beszerző",
+    "department": "Gazdasági Igazgatóság",
+    "departmentSlug": "gazdasagi",
+    "orgId": "DEMO-UNI-TIMEA"
+  },
+  {
+    "login": "zoltan",
+    "password": "zoltan1234",
+    "email": "toth.zoltan@demo.hu",
+    "first_name": "Zoltán",
+    "last_name": "Tóth",
+    "title": "Dékáni jóváhagyó",
+    "department": "Dékáni Hivatal",
+    "departmentSlug": "dekani",
+    "orgId": "DEMO-UNI-ZOLTAN"
+  },
+  {
+    "login": "geza",
+    "password": "geza1234",
+    "email": "papp.geza@demo.hu",
+    "first_name": "Géza",
+    "last_name": "Papp",
+    "title": "Munkavédelmi koordinátor",
+    "department": "Műszaki Intézet",
+    "departmentSlug": "muszaki",
+    "orgId": "DEMO-UNI-GEZA"
+  }
+]

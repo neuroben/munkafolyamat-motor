@@ -1,0 +1,39 @@
+services:
+  database:
+    # Host port defaults to 5433 because a local Postgres often owns 5432.
+    # Override with DATABASE_PORT when needed.
+    ports:
+      - "127.0.0.1:${DATABASE_PORT:-5433}:5432"
+  cache:
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6379}:6379"
+  mock-idp:
+    ports:
+      - "127.0.0.1:${MOCK_IDP_PORT:-8089}:80"
+  uni-sp:
+    ports:
+      - "127.0.0.1:${UNI_SP_PORT:-3000}:3000"
+  directus:
+    ports:
+      - "127.0.0.1:${DIRECTUS_PORT:-8055}:8055"
+  edge-nginx:
+    image: nginx:1.31-alpine
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "${EDGE_BIND_HOST:-127.0.0.1}:${EDGE_BIND_PORT:-8088}:80"
+    volumes:
+      - ./nginx/templates:/etc/nginx/templates:ro
+    environment:
+      FRONTEND_UPSTREAM: host.docker.internal:5173
+      # API/CMS/files upstream: host-run API by default ("No api container"
+      # flow: backend `npm run dev` on the host, API_DEV_PORT defaults to 8081).
+      API_UPSTREAM: ${DEV_API_UPSTREAM:-host.docker.internal:${API_DEV_PORT:-8081}}
+      # /cms and /directus go through the API (host or container), which
+      # strips the prefix exactly like the api service does in production
+      # (Directus itself has no /cms/* or /directus/* routes).
+      CMS_UPSTREAM: ${DEV_CMS_UPSTREAM:-host.docker.internal:${API_DEV_PORT:-8081}}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

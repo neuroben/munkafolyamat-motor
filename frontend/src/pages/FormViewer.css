@@ -1,0 +1,139 @@
+/* The form on the left, its context on the right. */
+.form-viewer {
+  display: grid;
+  grid-template-columns: minmax(0, 760px) minmax(0, 320px);
+  grid-template-rows: auto 1fr;
+  gap: 2rem 2.5rem;
+}
+
+.form-viewer__aside {
+  display: flex;
+  flex-direction: column;
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  gap: 1.75rem;
+  min-width: 0;
+}
+
+.form-viewer__history {
+  min-width: 0;
+}
+
+/*
+ * The width of the field hints at the length of the answer. Numbers go by the
+ * schema type: with a decimal comma rjsf renders them as text inputs.
+ */
+.form-viewer__form .form-control:is([type='date'], [type='time']),
+.form-viewer__form :is(.rjsf-field-number, .rjsf-field-integer) > .form-control,
+.form-viewer__form :is(.rjsf-field-number, .rjsf-field-integer) :not(.rjsf-field) > .form-control {
+  max-width: 14rem;
+}
+
+.form-viewer__form .form-control[type='datetime-local'] {
+  max-width: 18rem;
+}
+
+/* Keeps the focused field clear of the navigation and the action bar. */
+.form-viewer__form :is(input, select, textarea, button) {
+  scroll-margin-block: 6rem;
+}
+
+.form-viewer__details {
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 0;
+}
+
+.form-viewer__details > div {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.form-viewer__details dt {
+  color: var(--bs-secondary-color);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.form-viewer__details dd {
+  margin-bottom: 0;
+  font-size: 0.875rem;
+}
+
+.form-viewer__details--compact {
+  gap: 0.2rem;
+}
+
+.form-viewer__details--compact > div {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+/* The steps of the workflow, with the one that waits for action marked. */
+.form-viewer__steps > li {
+  position: relative;
+  padding: 0 0 0.85rem 1.35rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.form-viewer__steps > li:last-child {
+  padding-bottom: 0;
+}
+
+.form-viewer__steps > li::before {
+  position: absolute;
+  top: 0.35rem;
+  left: 0;
+  width: 0.65rem;
+  height: 0.65rem;
+  border: 2px solid var(--app-border-strong);
+  border-radius: 50%;
+  content: '';
+}
+
+.form-viewer__steps > li:not(:last-child)::after {
+  position: absolute;
+  top: 1.2rem;
+  bottom: -0.15rem;
+  left: calc(0.325rem - 0.5px);
+  width: 1px;
+  background: var(--app-border-strong);
+  content: '';
+}
+
+.form-viewer__steps > li[aria-current]::before {
+  border-color: var(--app-btn-outline-primary-text);
+  background: var(--app-btn-outline-primary-text);
+}
+
+.form-viewer__steps > li[aria-current] .form-viewer__step-name {
+  font-weight: 600;
+}
+
+.form-viewer__comment {
+  padding-block: 0.6rem;
+  border-bottom: 1px solid var(--app-border-soft);
+  overflow-wrap: anywhere;
+}
+
+.form-viewer__comment:first-child {
+  padding-top: 0;
+}
+
+.form-viewer__comment-body {
+  white-space: pre-wrap;
+}
+
+@media (max-width: 991.98px) {
+  .form-viewer {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .form-viewer__aside {
+    grid-row: auto;
+    grid-column: auto;
+  }
+}

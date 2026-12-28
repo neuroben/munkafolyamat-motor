@@ -1,0 +1,375 @@
+/* The template editor: the workflow on top, the form with its preview below. */
+.template-builder {
+  display: grid;
+  gap: 2.25rem;
+}
+
+.template-builder__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+}
+
+.template-builder__title-actions {
+  display: flex;
+  gap: 1.5rem;
+  margin-left: auto;
+  padding-right: var(--app-row-inset);
+}
+
+.template-builder__basics {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.template-builder__columns {
+  display: grid;
+  gap: 2.25rem 3rem;
+}
+
+.template-builder__columns > section {
+  min-width: 0;
+}
+
+.template-builder__section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 var(--app-row-inset) 0.35rem 0;
+}
+
+.template-builder__empty {
+  margin-bottom: 0;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--app-border-soft);
+  color: var(--bs-secondary-color);
+}
+
+.template-builder__table {
+  margin-bottom: 0;
+}
+
+/* The same quiet headings as in the task list. */
+.template-builder__table.table > thead th {
+  height: 2.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.template-builder__table .btn-link + .btn-link {
+  margin-left: 0.4rem;
+}
+
+.template-builder__note,
+.form-builder__key {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.3rem;
+  color: var(--bs-secondary-color);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+:is(.template-builder__note, .form-builder__key) code {
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+
+/* While a row is edited, its cells line up with the name input. */
+.template-builder__table > tbody > .is-edited > td {
+  vertical-align: top;
+}
+
+.template-builder__table > tbody > .is-edited > td:last-child {
+  padding-top: 0.95rem;
+}
+
+.template-builder__step-name {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.template-builder__step-number {
+  flex-shrink: 0;
+  white-space: nowrap;
+  color: var(--bs-secondary-color);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.template-builder__choices {
+  display: grid;
+  gap: 0.45rem;
+  padding-top: 0.45rem;
+}
+
+.template-builder__choices + .template-builder__choices {
+  margin-top: 0.6rem;
+}
+
+.template-builder__choices .form-check {
+  min-height: 0;
+  margin-bottom: 0;
+  line-height: 1.5;
+}
+
+.template-builder__choices-label {
+  color: var(--bs-secondary-color);
+  font-size: 0.8125rem;
+}
+
+.template-builder__threshold {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.template-builder__threshold > .form-control {
+  width: 4.5rem;
+}
+
+.template-builder__hint {
+  color: var(--bs-secondary-color);
+  font-size: 0.875rem;
+}
+
+/* Fields of the form. One line each while closed. */
+.form-builder__list {
+  border-top: 1px solid var(--app-border-soft);
+}
+
+.form-builder__item {
+  border-bottom: 1px solid var(--app-border-soft);
+}
+
+.form-builder__row {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  min-height: 2.9rem;
+  padding-right: 0.35rem;
+}
+
+.form-builder__row:hover {
+  background: var(--app-soft-bg);
+}
+
+.form-builder__toggle {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  align-self: stretch;
+  gap: 0.6rem;
+  min-width: 0;
+  padding: 0.35rem 0.5rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+
+.form-builder__chevron {
+  flex: none;
+  color: var(--app-soft-color);
+  transition: transform 0.15s;
+}
+
+.form-builder__toggle[aria-expanded='true'] .form-builder__chevron {
+  transform: rotate(90deg);
+}
+
+.form-builder__name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.form-builder__meta {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: var(--bs-secondary-color);
+  font-size: 0.875rem;
+}
+
+.form-builder__required {
+  margin-left: auto;
+}
+
+.form-builder__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: var(--app-radius-sm);
+  background: transparent;
+  color: var(--app-soft-color);
+}
+
+.form-builder__icon:hover:not([aria-disabled='true']) {
+  color: var(--app-btn-outline-primary-text);
+}
+
+.form-builder__icon[aria-disabled='true'] {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.form-builder__handle {
+  cursor: grab;
+  touch-action: none;
+}
+
+.form-builder :is(.form-builder__icon, .form-builder__toggle, .form-builder__insert > button):focus-visible {
+  outline: 2px solid var(--app-btn-outline-primary-text);
+  outline-offset: -2px;
+}
+
+.form-builder__body {
+  margin: 0.25rem 0 0.9rem 1rem;
+  padding: 0.35rem 0.35rem 0.35rem 1.1rem;
+  border-left: 3px solid var(--app-border-strong);
+}
+
+.form-builder__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+  margin-top: 1rem;
+  padding-right: 0.6rem;
+}
+
+/* Sits on the line between two drag handles, so it takes no extra row and
+   covers no text. */
+.form-builder__insert {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  height: 0;
+  padding-left: 0.3rem;
+}
+
+.form-builder__insert > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  padding: 0;
+  border: 1px solid var(--app-border-strong);
+  border-radius: 50%;
+  background: var(--app-page-bg);
+  color: var(--app-soft-color);
+  transform: translateY(-50%);
+}
+
+.form-builder__insert > button:hover {
+  border-color: var(--app-btn-outline-primary-text);
+  color: var(--app-btn-outline-primary-text);
+}
+
+.app-flow .form-builder__add-last {
+  margin: 0.5rem 0 0;
+}
+
+@media (min-width: 768px) {
+  .template-builder__basics {
+    grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+  }
+
+  .template-builder__table {
+    table-layout: fixed;
+  }
+
+  .template-builder__table th:first-child {
+    width: 40%;
+  }
+
+  .template-builder__table th:last-child {
+    width: 11rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .template-builder__columns {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  /*
+   * The preview stays in view and scrolls with the page. When it is taller than
+   * the window, it stops at its bottom edge, so all of it can be reached.
+   */
+  .template-builder__preview {
+    position: sticky;
+    top: min(var(--app-navbar-height) + 1rem, 100dvh - var(--preview-height, 0px) - 5.5rem);
+    align-self: start;
+    padding-left: 2.5rem;
+    border-left: 1px solid var(--app-border-soft);
+  }
+}
+
+/* Phones: the assignee moves under the role, the type under the field name. */
+@media (max-width: 767.98px) {
+  .template-builder__table > thead {
+    display: none;
+  }
+
+  .template-builder__table > tbody > tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 0.75rem;
+    padding: 0.6rem var(--app-row-inset);
+    border-bottom: 1px solid var(--app-border-soft);
+  }
+
+  .template-builder__table > tbody > tr > td {
+    padding: 0.1rem 0;
+    border: 0;
+  }
+
+  .template-builder__table > tbody > tr > td:last-child {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+  }
+
+  .template-builder__table > tbody > .is-edited > td:last-child {
+    align-self: start;
+    padding-top: 0.45rem;
+  }
+
+  .form-builder__toggle {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0 0.6rem;
+  }
+
+  .form-builder__meta {
+    grid-column: 2;
+  }
+
+  .form-builder__body {
+    margin-left: 0.25rem;
+  }
+
+  .template-builder__hint {
+    order: 1;
+    width: 100%;
+  }
+
+  .template-builder .app-action-bar .btn-primary {
+    flex-grow: 1;
+  }
+}

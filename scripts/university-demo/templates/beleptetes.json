@@ -1,0 +1,2387 @@
+{
+  "slug": "uj-munkatars-beleptetese",
+  "title": "Új egyetemi munkatárs beléptetése",
+  "description": "HR, munkaügy, informatika és munkavédelem összehangolt beléptetési folyamata.",
+  "draft": {
+    "roles": [
+      {
+        "roleName": "beado",
+        "displayName": "Beadó",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "roleName": "hr",
+        "displayName": "HR-jóváhagyó",
+        "cardinality": "single",
+        "required": true
+      },
+      {
+        "roleName": "munkaugy",
+        "displayName": "Munkaügyi előkészítő",
+        "cardinality": "single",
+        "required": true
+      },
+      {
+        "roleName": "it",
+        "displayName": "Informatikai előkészítő",
+        "cardinality": "multi",
+        "required": true
+      },
+      {
+        "roleName": "munkavedelem",
+        "displayName": "Munkavédelmi ellenőr",
+        "cardinality": "single",
+        "required": true
+      }
+    ],
+    "states": [
+      {
+        "index": 0,
+        "name": "Beadás",
+        "actor": "Beadó",
+        "ownerRoleName": "beado",
+        "ownerRoleNames": [
+          "beado"
+        ]
+      },
+      {
+        "index": 1,
+        "name": "HR-jóváhagyás",
+        "actor": "HR-jóváhagyó",
+        "ownerRoleName": "hr",
+        "ownerRoleNames": [
+          "hr"
+        ]
+      },
+      {
+        "index": 2,
+        "name": "Munkaügyi előkészítés",
+        "actor": "Munkaügyi előkészítő",
+        "ownerRoleName": "munkaugy",
+        "ownerRoleNames": [
+          "munkaugy"
+        ]
+      },
+      {
+        "index": 3,
+        "name": "Informatikai előkészítés",
+        "actor": "Informatikai előkészítő",
+        "ownerRoleName": "it",
+        "ownerRoleNames": [
+          "it"
+        ]
+      },
+      {
+        "index": 4,
+        "name": "Munkavédelmi ellenőrzés",
+        "actor": "Munkavédelmi ellenőr",
+        "ownerRoleName": "munkavedelem",
+        "ownerRoleNames": [
+          "munkavedelem"
+        ]
+      },
+      {
+        "index": 5,
+        "name": "Lezárt",
+        "actor": "Beadó",
+        "ownerRoleName": "beado",
+        "ownerRoleNames": [
+          "beado"
+        ],
+        "isTerminal": true
+      }
+    ],
+    "schema_json": {
+      "type": "object",
+      "title": "Új egyetemi munkatárs beléptetése",
+      "description": "HR, munkaügy, informatika és munkavédelem összehangolt beléptetési folyamata.",
+      "required": [
+        "uj_munkatars_neve",
+        "kapcsolati_email",
+        "szervezeti_egyseg",
+        "munkakor",
+        "kezdes",
+        "jogviszony"
+      ],
+      "properties": {
+        "uj_munkatars_neve": {
+          "type": "string",
+          "title": "Új munkatárs neve"
+        },
+        "kapcsolati_email": {
+          "type": "string",
+          "title": "Kapcsolattartási e-mail",
+          "format": "email"
+        },
+        "szervezeti_egyseg": {
+          "type": "string",
+          "title": "Szervezeti egység"
+        },
+        "munkakor": {
+          "type": "string",
+          "title": "Munkakör"
+        },
+        "kezdes": {
+          "type": "string",
+          "title": "Munkakezdés",
+          "format": "date"
+        },
+        "jogviszony": {
+          "type": "string",
+          "title": "Jogviszony",
+          "enum": [
+            "Teljes munkaidő",
+            "Részmunkaidő",
+            "Megbízás"
+          ]
+        },
+        "hr_megjegyzes": {
+          "type": "string",
+          "title": "HR-jóváhagyás megjegyzése"
+        },
+        "munkaugyi_megjegyzes": {
+          "type": "string",
+          "title": "Munkaügyi előkészítés megjegyzése"
+        },
+        "it_eszkozok": {
+          "type": "string",
+          "title": "Előkészített IT-eszközök"
+        },
+        "hozzaferesek": {
+          "type": "string",
+          "title": "Létrehozott hozzáférések"
+        },
+        "munkavedelmi_teljesites": {
+          "type": "boolean",
+          "title": "Munkavédelmi oktatás teljesítve"
+        },
+        "munkavedelmi_megjegyzes": {
+          "type": "string",
+          "title": "Munkavédelmi megjegyzés"
+        }
+      }
+    },
+    "ui_schema_json": {
+      "hr_megjegyzes": {
+        "ui:widget": "textarea"
+      },
+      "munkaugyi_megjegyzes": {
+        "ui:widget": "textarea"
+      },
+      "munkavedelmi_megjegyzes": {
+        "ui:widget": "textarea"
+      }
+    },
+    "field_rules": [
+      {
+        "roleName": "beado",
+        "stateIndex": 0,
+        "fieldKey": "uj_munkatars_neve",
+        "permission": "write"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 0,
+        "fieldKey": "kapcsolati_email",
+        "permission": "write"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 0,
+        "fieldKey": "szervezeti_egyseg",
+        "permission": "write"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 0,
+        "fieldKey": "munkakor",
+        "permission": "write"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 0,
+        "fieldKey": "kezdes",
+        "permission": "write"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 0,
+        "fieldKey": "jogviszony",
+        "permission": "write"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 0,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 0,
+        "fieldKey": "munkaugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 0,
+        "fieldKey": "it_eszkozok",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 0,
+        "fieldKey": "hozzaferesek",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 0,
+        "fieldKey": "munkavedelmi_teljesites",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 0,
+        "fieldKey": "munkavedelmi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 0,
+        "fieldKey": "uj_munkatars_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 0,
+        "fieldKey": "kapcsolati_email",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 0,
+        "fieldKey": "szervezeti_egyseg",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 0,
+        "fieldKey": "munkakor",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 0,
+        "fieldKey": "kezdes",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 0,
+        "fieldKey": "jogviszony",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 0,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 0,
+        "fieldKey": "munkaugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 0,
+        "fieldKey": "it_eszkozok",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 0,
+        "fieldKey": "hozzaferesek",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 0,
+        "fieldKey": "munkavedelmi_teljesites",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 0,
+        "fieldKey": "munkavedelmi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 0,
+        "fieldKey": "uj_munkatars_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 0,
+        "fieldKey": "kapcsolati_email",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 0,
+        "fieldKey": "szervezeti_egyseg",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 0,
+        "fieldKey": "munkakor",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 0,
+        "fieldKey": "kezdes",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 0,
+        "fieldKey": "jogviszony",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 0,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 0,
+        "fieldKey": "munkaugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 0,
+        "fieldKey": "it_eszkozok",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 0,
+        "fieldKey": "hozzaferesek",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 0,
+        "fieldKey": "munkavedelmi_teljesites",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 0,
+        "fieldKey": "munkavedelmi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 0,
+        "fieldKey": "uj_munkatars_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 0,
+        "fieldKey": "kapcsolati_email",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 0,
+        "fieldKey": "szervezeti_egyseg",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 0,
+        "fieldKey": "munkakor",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 0,
+        "fieldKey": "kezdes",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 0,
+        "fieldKey": "jogviszony",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 0,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 0,
+        "fieldKey": "munkaugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 0,
+        "fieldKey": "it_eszkozok",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 0,
+        "fieldKey": "hozzaferesek",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 0,
+        "fieldKey": "munkavedelmi_teljesites",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 0,
+        "fieldKey": "munkavedelmi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 0,
+        "fieldKey": "uj_munkatars_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 0,
+        "fieldKey": "kapcsolati_email",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 0,
+        "fieldKey": "szervezeti_egyseg",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 0,
+        "fieldKey": "munkakor",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 0,
+        "fieldKey": "kezdes",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 0,
+        "fieldKey": "jogviszony",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 0,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 0,
+        "fieldKey": "munkaugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 0,
+        "fieldKey": "it_eszkozok",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 0,
+        "fieldKey": "hozzaferesek",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 0,
+        "fieldKey": "munkavedelmi_teljesites",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 0,
+        "fieldKey": "munkavedelmi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 1,
+        "fieldKey": "uj_munkatars_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 1,
+        "fieldKey": "kapcsolati_email",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 1,
+        "fieldKey": "szervezeti_egyseg",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 1,
+        "fieldKey": "munkakor",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 1,
+        "fieldKey": "kezdes",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 1,
+        "fieldKey": "jogviszony",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 1,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 1,
+        "fieldKey": "munkaugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 1,
+        "fieldKey": "it_eszkozok",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 1,
+        "fieldKey": "hozzaferesek",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 1,
+        "fieldKey": "munkavedelmi_teljesites",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 1,
+        "fieldKey": "munkavedelmi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 1,
+        "fieldKey": "uj_munkatars_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 1,
+        "fieldKey": "kapcsolati_email",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 1,
+        "fieldKey": "szervezeti_egyseg",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 1,
+        "fieldKey": "munkakor",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 1,
+        "fieldKey": "kezdes",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 1,
+        "fieldKey": "jogviszony",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 1,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "write"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 1,
+        "fieldKey": "munkaugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 1,
+        "fieldKey": "it_eszkozok",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 1,
+        "fieldKey": "hozzaferesek",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 1,
+        "fieldKey": "munkavedelmi_teljesites",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 1,
+        "fieldKey": "munkavedelmi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 1,
+        "fieldKey": "uj_munkatars_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 1,
+        "fieldKey": "kapcsolati_email",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 1,
+        "fieldKey": "szervezeti_egyseg",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 1,
+        "fieldKey": "munkakor",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 1,
+        "fieldKey": "kezdes",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 1,
+        "fieldKey": "jogviszony",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 1,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 1,
+        "fieldKey": "munkaugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 1,
+        "fieldKey": "it_eszkozok",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 1,
+        "fieldKey": "hozzaferesek",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 1,
+        "fieldKey": "munkavedelmi_teljesites",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 1,
+        "fieldKey": "munkavedelmi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 1,
+        "fieldKey": "uj_munkatars_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 1,
+        "fieldKey": "kapcsolati_email",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 1,
+        "fieldKey": "szervezeti_egyseg",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 1,
+        "fieldKey": "munkakor",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 1,
+        "fieldKey": "kezdes",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 1,
+        "fieldKey": "jogviszony",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 1,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 1,
+        "fieldKey": "munkaugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 1,
+        "fieldKey": "it_eszkozok",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 1,
+        "fieldKey": "hozzaferesek",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 1,
+        "fieldKey": "munkavedelmi_teljesites",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 1,
+        "fieldKey": "munkavedelmi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 1,
+        "fieldKey": "uj_munkatars_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 1,
+        "fieldKey": "kapcsolati_email",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 1,
+        "fieldKey": "szervezeti_egyseg",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 1,
+        "fieldKey": "munkakor",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 1,
+        "fieldKey": "kezdes",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 1,
+        "fieldKey": "jogviszony",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 1,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 1,
+        "fieldKey": "munkaugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 1,
+        "fieldKey": "it_eszkozok",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 1,
+        "fieldKey": "hozzaferesek",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 1,
+        "fieldKey": "munkavedelmi_teljesites",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 1,
+        "fieldKey": "munkavedelmi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 2,
+        "fieldKey": "uj_munkatars_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 2,
+        "fieldKey": "kapcsolati_email",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 2,
+        "fieldKey": "szervezeti_egyseg",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 2,
+        "fieldKey": "munkakor",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 2,
+        "fieldKey": "kezdes",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 2,
+        "fieldKey": "jogviszony",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 2,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 2,
+        "fieldKey": "munkaugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 2,
+        "fieldKey": "it_eszkozok",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 2,
+        "fieldKey": "hozzaferesek",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 2,
+        "fieldKey": "munkavedelmi_teljesites",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 2,
+        "fieldKey": "munkavedelmi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 2,
+        "fieldKey": "uj_munkatars_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 2,
+        "fieldKey": "kapcsolati_email",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 2,
+        "fieldKey": "szervezeti_egyseg",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 2,
+        "fieldKey": "munkakor",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 2,
+        "fieldKey": "kezdes",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 2,
+        "fieldKey": "jogviszony",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 2,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 2,
+        "fieldKey": "munkaugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 2,
+        "fieldKey": "it_eszkozok",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 2,
+        "fieldKey": "hozzaferesek",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 2,
+        "fieldKey": "munkavedelmi_teljesites",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 2,
+        "fieldKey": "munkavedelmi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 2,
+        "fieldKey": "uj_munkatars_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 2,
+        "fieldKey": "kapcsolati_email",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 2,
+        "fieldKey": "szervezeti_egyseg",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 2,
+        "fieldKey": "munkakor",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 2,
+        "fieldKey": "kezdes",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 2,
+        "fieldKey": "jogviszony",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 2,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 2,
+        "fieldKey": "munkaugyi_megjegyzes",
+        "permission": "write"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 2,
+        "fieldKey": "it_eszkozok",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 2,
+        "fieldKey": "hozzaferesek",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 2,
+        "fieldKey": "munkavedelmi_teljesites",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 2,
+        "fieldKey": "munkavedelmi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 2,
+        "fieldKey": "uj_munkatars_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 2,
+        "fieldKey": "kapcsolati_email",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 2,
+        "fieldKey": "szervezeti_egyseg",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 2,
+        "fieldKey": "munkakor",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 2,
+        "fieldKey": "kezdes",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 2,
+        "fieldKey": "jogviszony",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 2,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 2,
+        "fieldKey": "munkaugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 2,
+        "fieldKey": "it_eszkozok",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 2,
+        "fieldKey": "hozzaferesek",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 2,
+        "fieldKey": "munkavedelmi_teljesites",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 2,
+        "fieldKey": "munkavedelmi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 2,
+        "fieldKey": "uj_munkatars_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 2,
+        "fieldKey": "kapcsolati_email",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 2,
+        "fieldKey": "szervezeti_egyseg",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 2,
+        "fieldKey": "munkakor",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 2,
+        "fieldKey": "kezdes",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 2,
+        "fieldKey": "jogviszony",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 2,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 2,
+        "fieldKey": "munkaugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 2,
+        "fieldKey": "it_eszkozok",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 2,
+        "fieldKey": "hozzaferesek",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 2,
+        "fieldKey": "munkavedelmi_teljesites",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 2,
+        "fieldKey": "munkavedelmi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 3,
+        "fieldKey": "uj_munkatars_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 3,
+        "fieldKey": "kapcsolati_email",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 3,
+        "fieldKey": "szervezeti_egyseg",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 3,
+        "fieldKey": "munkakor",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 3,
+        "fieldKey": "kezdes",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 3,
+        "fieldKey": "jogviszony",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 3,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 3,
+        "fieldKey": "munkaugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 3,
+        "fieldKey": "it_eszkozok",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 3,
+        "fieldKey": "hozzaferesek",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 3,
+        "fieldKey": "munkavedelmi_teljesites",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 3,
+        "fieldKey": "munkavedelmi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 3,
+        "fieldKey": "uj_munkatars_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 3,
+        "fieldKey": "kapcsolati_email",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 3,
+        "fieldKey": "szervezeti_egyseg",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 3,
+        "fieldKey": "munkakor",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 3,
+        "fieldKey": "kezdes",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 3,
+        "fieldKey": "jogviszony",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 3,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 3,
+        "fieldKey": "munkaugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 3,
+        "fieldKey": "it_eszkozok",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 3,
+        "fieldKey": "hozzaferesek",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 3,
+        "fieldKey": "munkavedelmi_teljesites",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 3,
+        "fieldKey": "munkavedelmi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 3,
+        "fieldKey": "uj_munkatars_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 3,
+        "fieldKey": "kapcsolati_email",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 3,
+        "fieldKey": "szervezeti_egyseg",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 3,
+        "fieldKey": "munkakor",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 3,
+        "fieldKey": "kezdes",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 3,
+        "fieldKey": "jogviszony",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 3,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 3,
+        "fieldKey": "munkaugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 3,
+        "fieldKey": "it_eszkozok",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 3,
+        "fieldKey": "hozzaferesek",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 3,
+        "fieldKey": "munkavedelmi_teljesites",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 3,
+        "fieldKey": "munkavedelmi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 3,
+        "fieldKey": "uj_munkatars_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 3,
+        "fieldKey": "kapcsolati_email",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 3,
+        "fieldKey": "szervezeti_egyseg",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 3,
+        "fieldKey": "munkakor",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 3,
+        "fieldKey": "kezdes",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 3,
+        "fieldKey": "jogviszony",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 3,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 3,
+        "fieldKey": "munkaugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 3,
+        "fieldKey": "it_eszkozok",
+        "permission": "write"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 3,
+        "fieldKey": "hozzaferesek",
+        "permission": "write"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 3,
+        "fieldKey": "munkavedelmi_teljesites",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 3,
+        "fieldKey": "munkavedelmi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 3,
+        "fieldKey": "uj_munkatars_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 3,
+        "fieldKey": "kapcsolati_email",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 3,
+        "fieldKey": "szervezeti_egyseg",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 3,
+        "fieldKey": "munkakor",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 3,
+        "fieldKey": "kezdes",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 3,
+        "fieldKey": "jogviszony",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 3,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 3,
+        "fieldKey": "munkaugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 3,
+        "fieldKey": "it_eszkozok",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 3,
+        "fieldKey": "hozzaferesek",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 3,
+        "fieldKey": "munkavedelmi_teljesites",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 3,
+        "fieldKey": "munkavedelmi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 4,
+        "fieldKey": "uj_munkatars_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 4,
+        "fieldKey": "kapcsolati_email",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 4,
+        "fieldKey": "szervezeti_egyseg",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 4,
+        "fieldKey": "munkakor",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 4,
+        "fieldKey": "kezdes",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 4,
+        "fieldKey": "jogviszony",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 4,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 4,
+        "fieldKey": "munkaugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 4,
+        "fieldKey": "it_eszkozok",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 4,
+        "fieldKey": "hozzaferesek",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 4,
+        "fieldKey": "munkavedelmi_teljesites",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 4,
+        "fieldKey": "munkavedelmi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 4,
+        "fieldKey": "uj_munkatars_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 4,
+        "fieldKey": "kapcsolati_email",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 4,
+        "fieldKey": "szervezeti_egyseg",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 4,
+        "fieldKey": "munkakor",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 4,
+        "fieldKey": "kezdes",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 4,
+        "fieldKey": "jogviszony",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 4,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 4,
+        "fieldKey": "munkaugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 4,
+        "fieldKey": "it_eszkozok",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 4,
+        "fieldKey": "hozzaferesek",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 4,
+        "fieldKey": "munkavedelmi_teljesites",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 4,
+        "fieldKey": "munkavedelmi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 4,
+        "fieldKey": "uj_munkatars_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 4,
+        "fieldKey": "kapcsolati_email",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 4,
+        "fieldKey": "szervezeti_egyseg",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 4,
+        "fieldKey": "munkakor",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 4,
+        "fieldKey": "kezdes",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 4,
+        "fieldKey": "jogviszony",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 4,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 4,
+        "fieldKey": "munkaugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 4,
+        "fieldKey": "it_eszkozok",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 4,
+        "fieldKey": "hozzaferesek",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 4,
+        "fieldKey": "munkavedelmi_teljesites",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 4,
+        "fieldKey": "munkavedelmi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 4,
+        "fieldKey": "uj_munkatars_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 4,
+        "fieldKey": "kapcsolati_email",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 4,
+        "fieldKey": "szervezeti_egyseg",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 4,
+        "fieldKey": "munkakor",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 4,
+        "fieldKey": "kezdes",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 4,
+        "fieldKey": "jogviszony",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 4,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 4,
+        "fieldKey": "munkaugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 4,
+        "fieldKey": "it_eszkozok",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 4,
+        "fieldKey": "hozzaferesek",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 4,
+        "fieldKey": "munkavedelmi_teljesites",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 4,
+        "fieldKey": "munkavedelmi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 4,
+        "fieldKey": "uj_munkatars_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 4,
+        "fieldKey": "kapcsolati_email",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 4,
+        "fieldKey": "szervezeti_egyseg",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 4,
+        "fieldKey": "munkakor",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 4,
+        "fieldKey": "kezdes",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 4,
+        "fieldKey": "jogviszony",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 4,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 4,
+        "fieldKey": "munkaugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 4,
+        "fieldKey": "it_eszkozok",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 4,
+        "fieldKey": "hozzaferesek",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 4,
+        "fieldKey": "munkavedelmi_teljesites",
+        "permission": "write"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 4,
+        "fieldKey": "munkavedelmi_megjegyzes",
+        "permission": "write"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 5,
+        "fieldKey": "uj_munkatars_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 5,
+        "fieldKey": "kapcsolati_email",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 5,
+        "fieldKey": "szervezeti_egyseg",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 5,
+        "fieldKey": "munkakor",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 5,
+        "fieldKey": "kezdes",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 5,
+        "fieldKey": "jogviszony",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 5,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 5,
+        "fieldKey": "munkaugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 5,
+        "fieldKey": "it_eszkozok",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 5,
+        "fieldKey": "hozzaferesek",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 5,
+        "fieldKey": "munkavedelmi_teljesites",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 5,
+        "fieldKey": "munkavedelmi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 5,
+        "fieldKey": "uj_munkatars_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 5,
+        "fieldKey": "kapcsolati_email",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 5,
+        "fieldKey": "szervezeti_egyseg",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 5,
+        "fieldKey": "munkakor",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 5,
+        "fieldKey": "kezdes",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 5,
+        "fieldKey": "jogviszony",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 5,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 5,
+        "fieldKey": "munkaugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 5,
+        "fieldKey": "it_eszkozok",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 5,
+        "fieldKey": "hozzaferesek",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 5,
+        "fieldKey": "munkavedelmi_teljesites",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 5,
+        "fieldKey": "munkavedelmi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 5,
+        "fieldKey": "uj_munkatars_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 5,
+        "fieldKey": "kapcsolati_email",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 5,
+        "fieldKey": "szervezeti_egyseg",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 5,
+        "fieldKey": "munkakor",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 5,
+        "fieldKey": "kezdes",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 5,
+        "fieldKey": "jogviszony",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 5,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 5,
+        "fieldKey": "munkaugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 5,
+        "fieldKey": "it_eszkozok",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 5,
+        "fieldKey": "hozzaferesek",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 5,
+        "fieldKey": "munkavedelmi_teljesites",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkaugy",
+        "stateIndex": 5,
+        "fieldKey": "munkavedelmi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 5,
+        "fieldKey": "uj_munkatars_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 5,
+        "fieldKey": "kapcsolati_email",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 5,
+        "fieldKey": "szervezeti_egyseg",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 5,
+        "fieldKey": "munkakor",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 5,
+        "fieldKey": "kezdes",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 5,
+        "fieldKey": "jogviszony",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 5,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 5,
+        "fieldKey": "munkaugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 5,
+        "fieldKey": "it_eszkozok",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 5,
+        "fieldKey": "hozzaferesek",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 5,
+        "fieldKey": "munkavedelmi_teljesites",
+        "permission": "read"
+      },
+      {
+        "roleName": "it",
+        "stateIndex": 5,
+        "fieldKey": "munkavedelmi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 5,
+        "fieldKey": "uj_munkatars_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 5,
+        "fieldKey": "kapcsolati_email",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 5,
+        "fieldKey": "szervezeti_egyseg",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 5,
+        "fieldKey": "munkakor",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 5,
+        "fieldKey": "kezdes",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 5,
+        "fieldKey": "jogviszony",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 5,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 5,
+        "fieldKey": "munkaugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 5,
+        "fieldKey": "it_eszkozok",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 5,
+        "fieldKey": "hozzaferesek",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 5,
+        "fieldKey": "munkavedelmi_teljesites",
+        "permission": "read"
+      },
+      {
+        "roleName": "munkavedelem",
+        "stateIndex": 5,
+        "fieldKey": "munkavedelmi_megjegyzes",
+        "permission": "read"
+      }
+    ],
+    "role_transition_settings": [
+      {
+        "roleName": "beado",
+        "allowStatusJump": false
+      },
+      {
+        "roleName": "hr",
+        "allowStatusJump": false
+      },
+      {
+        "roleName": "munkaugy",
+        "allowStatusJump": false
+      },
+      {
+        "roleName": "it",
+        "allowStatusJump": false
+      },
+      {
+        "roleName": "munkavedelem",
+        "allowStatusJump": false
+      }
+    ]
+  },
+  "bindings": {
+    "hr": {
+      "type": "user",
+      "ref": "csilla"
+    },
+    "munkaugy": {
+      "type": "user",
+      "ref": "katalin"
+    },
+    "it": {
+      "type": "group",
+      "ref": "informatika"
+    },
+    "munkavedelem": {
+      "type": "user",
+      "ref": "geza"
+    }
+  },
+  "sampleFormData": {
+    "uj_munkatars_neve": "Demó Oktató",
+    "kapcsolati_email": "uj.oktato@example.com",
+    "szervezeti_egyseg": "Műszaki Intézet",
+    "munkakor": "Egyetemi tanársegéd",
+    "kezdes": "2026-12-01",
+    "jogviszony": "Teljes munkaidő"
+  }
+}

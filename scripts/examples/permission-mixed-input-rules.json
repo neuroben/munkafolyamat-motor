@@ -1,0 +1,119 @@
+{
+  "template_id": "6c2173e6-6120-4d5a-9ec8-71b7fc0f0101",
+  "defaultPermission": "hidden",
+  "overrides": [
+    {
+      "roleName": "beado",
+      "stateIndex": 0,
+      "fieldKey": [
+        "kerelmezo_nev",
+        "kerelmezo_email",
+        "igeny_tipus",
+        "prioritas",
+        "esemeny_datuma",
+        "teljesitesi_hatarido",
+        "hozzajarulas",
+        "fo_melleklet",
+        "kapcsolodo_tetelek"
+      ],
+      "permission": "write"
+    },
+    {
+      "roleName": "szakmai-jovahagyo",
+      "stateIndex": 1,
+      "fieldKey": "*",
+      "permission": "read"
+    },
+    {
+      "roleName": "szakmai-jovahagyo",
+      "stateIndex": 1,
+      "fieldKey": [
+        "szakmai_dontes",
+        "szakmai_megjegyzes",
+        "dokumentum_statusz"
+      ],
+      "permission": "write"
+    },
+    {
+      "roleName": "szakmai-jovahagyo",
+      "stateIndex": 1,
+      "fieldKey": [
+        "fo_melleklet",
+        "kapcsolodo_tetelek"
+      ],
+      "permission": "hidden"
+    },
+    {
+      "roleName": "adatellenorzo",
+      "stateIndex": 2,
+      "fieldKey": "*",
+      "permission": "read"
+    },
+    {
+      "roleName": "adatellenorzo",
+      "stateIndex": 2,
+      "fieldKey": [
+        "dokumentum_statusz",
+        "ellenorzo_jegyzet",
+        "fo_melleklet",
+        "kapcsolodo_tetelek"
+      ],
+      "permission": "write"
+    },
+    {
+      "roleName": "irattar",
+      "stateIndex": 3,
+      "fieldKey": "*",
+      "permission": "read"
+    },
+    {
+      "roleName": "irattar",
+      "stateIndex": 3,
+      "fieldKey": [
+        "irattari_jegyzet",
+        "lezaras_datuma"
+      ],
+      "permission": "write"
+    },
+    {
+      "roleName": "penzugy",
+      "stateIndex": 4,
+      "fieldKey": "*",
+      "permission": "read"
+    },
+    {
+      "roleName": "penzugy",
+      "stateIndex": 4,
+      "fieldKey": [
+        "penzugyi_allapot",
+        "penzugyi_jegyzet",
+        "lezaras_datuma"
+      ],
+      "permission": "write"
+    },
+    {
+      "roleName": "*",
+      "stateIndex": 5,
+      "fieldKey": "*",
+      "permission": "read"
+    }
+  ],
+  "role_transition_settings": [
+    {
+      "roleName": "szakmai-jovahagyo",
+      "allowStatusJump": false
+    },
+    {
+      "roleName": "adatellenorzo",
+      "allowStatusJump": false
+    },
+    {
+      "roleName": "irattar",
+      "allowStatusJump": true
+    },
+    {
+      "roleName": "penzugy",
+      "allowStatusJump": false
+    }
+  ]
+}

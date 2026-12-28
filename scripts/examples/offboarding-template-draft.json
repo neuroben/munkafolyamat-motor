@@ -1,0 +1,222 @@
+{
+  "roles": [
+    {
+      "roleName": "beado",
+      "displayName": "Beadó",
+      "cardinality": "single",
+      "required": false
+    },
+    {
+      "roleName": "kozvetlen-vezeto",
+      "displayName": "Közvetlen vezető",
+      "cardinality": "single",
+      "required": false
+    },
+    {
+      "roleName": "human-eroforras-kollega",
+      "displayName": "Humán Erőforrás kolléga",
+      "cardinality": "single",
+      "required": false
+    },
+    {
+      "roleName": "it-kollega",
+      "displayName": "IT kolléga",
+      "cardinality": "single",
+      "required": false
+    },
+    {
+      "roleName": "penzugyi-kollega",
+      "displayName": "Pénzügyi kolléga",
+      "cardinality": "single",
+      "required": false
+    }
+  ],
+  "schema_json": {
+    "title": "HR eszköz leszerelési igény",
+    "description": "Kilépő munkavállaló eszközeinek, hozzáféréseinek és adminisztratív lezárásának kezelése.",
+    "type": "object",
+    "required": [
+      "igenylo_nev",
+      "igenylo_email",
+      "munkavallalo_nev",
+      "munkavallalo_email",
+      "osztaly",
+      "munkakor",
+      "utolso_munkanap",
+      "kilepes_oka",
+      "eszkozok_listaja"
+    ],
+    "properties": {
+      "igenylo_nev": {
+        "type": "string",
+        "title": "Igénylő neve"
+      },
+      "igenylo_email": {
+        "type": "string",
+        "format": "email",
+        "title": "Igénylő e-mail címe"
+      },
+      "munkavallalo_nev": {
+        "type": "string",
+        "title": "Kilépő munkavállaló neve"
+      },
+      "munkavallalo_email": {
+        "type": "string",
+        "format": "email",
+        "title": "Kilépő munkavállaló e-mail címe"
+      },
+      "osztaly": {
+        "type": "string",
+        "title": "Osztály / szervezeti egység"
+      },
+      "munkakor": {
+        "type": "string",
+        "title": "Munkakör"
+      },
+      "utolso_munkanap": {
+        "type": "string",
+        "format": "date",
+        "title": "Utolsó munkanap"
+      },
+      "kilepes_oka": {
+        "type": "string",
+        "title": "Kilépés oka",
+        "enum": [
+          "Munkavállalói felmondás",
+          "Munkáltatói felmondás",
+          "Közös megegyezés",
+          "Próbaidő alatti megszűnés",
+          "Határozott idő lejárata",
+          "Egyéb"
+        ]
+      },
+      "kritikus_hozzaferes": {
+        "type": "boolean",
+        "title": "Kritikus hozzáférésekkel rendelkezik",
+        "default": false
+      },
+      "eszkozok_listaja": {
+        "type": "array",
+        "title": "HR eszköz leszerelése",
+        "items": {
+          "type": "object",
+          "required": [
+            "eszkoz_tipus",
+            "eszkoz_azonosito",
+            "visszavetel_allapota"
+          ],
+          "properties": {
+            "eszkoz_tipus": {
+              "type": "string",
+              "title": "Eszköz típusa",
+              "enum": [
+                "Laptop",
+                "Monitor",
+                "Telefon",
+                "Tablet",
+                "Belépőkártya",
+                "Kulcs",
+                "SIM kártya",
+                "Egyéb"
+              ]
+            },
+            "eszkoz_azonosito": {
+              "type": "string",
+              "title": "Eszköz azonosító"
+            },
+            "visszavetel_allapota": {
+              "type": "string",
+              "title": "Visszavétel állapota",
+              "enum": [
+                "Átvéve",
+                "Még használatban",
+                "Hiányzik",
+                "Nem releváns"
+              ]
+            },
+            "megjegyzes": {
+              "type": "string",
+              "title": "Megjegyzés"
+            }
+          }
+        }
+      },
+      "hozzaferes_lezaras_allapota": {
+        "type": "string",
+        "title": "Hozzáférések lezárásának állapota",
+        "enum": [
+          "Folyamatban",
+          "Lezárva",
+          "Nem szükséges"
+        ]
+      },
+      "hr_megjegyzes": {
+        "type": "string",
+        "title": "HR megjegyzés"
+      },
+      "it_megjegyzes": {
+        "type": "string",
+        "title": "IT megjegyzés"
+      },
+      "penzugyi_megjegyzes": {
+        "type": "string",
+        "title": "Pénzügyi megjegyzés"
+      }
+    }
+  },
+  "ui_schema_json": {
+    "ui:order": [
+      "igenylo_nev",
+      "igenylo_email",
+      "munkavallalo_nev",
+      "munkavallalo_email",
+      "osztaly",
+      "munkakor",
+      "utolso_munkanap",
+      "kilepes_oka",
+      "kritikus_hozzaferes",
+      "eszkozok_listaja",
+      "hozzaferes_lezaras_allapota",
+      "hr_megjegyzes",
+      "it_megjegyzes",
+      "penzugyi_megjegyzes"
+    ],
+    "eszkozok_listaja": {
+      "items": {
+        "ui:order": [
+          "eszkoz_tipus",
+          "eszkoz_azonosito",
+          "visszavetel_allapota",
+          "megjegyzes"
+        ]
+      }
+    }
+  },
+  "states": [
+    {
+      "index": 0,
+      "name": "Draft",
+      "actor": ""
+    },
+    {
+      "index": 1,
+      "name": "Vezetői jóváhagyás",
+      "actor": ""
+    },
+    {
+      "index": 2,
+      "name": "HR feldolgozás",
+      "actor": ""
+    },
+    {
+      "index": 3,
+      "name": "IT lezárás",
+      "actor": ""
+    },
+    {
+      "index": 4,
+      "name": "Pénzügyi lezárás",
+      "actor": ""
+    }
+  ]
+}

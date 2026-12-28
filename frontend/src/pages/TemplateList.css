@@ -1,0 +1,108 @@
+.template-list__search {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.template-list__search .form-control {
+  flex: 0 1 20rem;
+  min-width: 0;
+}
+
+/* The name takes what the other columns leave. */
+.template-list__table th:first-child {
+  width: 100%;
+}
+
+.template-list__table :is(th, td):not(:first-child) {
+  padding-left: 1.5rem;
+  white-space: nowrap;
+}
+
+.template-list__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.template-list__name a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.template-list__name a:hover {
+  color: var(--app-btn-outline-primary-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.template-list__table .template-list__meta {
+  color: var(--bs-secondary-color);
+  font-size: 0.8125rem;
+}
+
+.template-list__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.app-flow .template-list__edit {
+  margin-inline: 0;
+  padding: 0.25rem 0.45rem;
+  color: var(--bs-secondary-color);
+}
+
+.app-flow .template-list__edit:hover {
+  color: var(--app-btn-outline-primary-text);
+}
+
+/* Phones: the metadata moves under the name, the actions stay on the right. */
+@media (max-width: 767.98px) {
+  .template-list__table.app-flow-table > thead {
+    display: none;
+  }
+
+  .template-list__table.app-flow-table > tbody > tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1rem;
+    padding: 0.6rem var(--app-row-inset);
+    border-bottom: 1px solid var(--app-border-soft);
+  }
+
+  .template-list__table.app-flow-table > tbody > tr > td {
+    padding: 0;
+    border: 0;
+  }
+
+  .template-list__table.app-flow-table > tbody > tr > td:first-child {
+    flex: 1 0 100%;
+  }
+
+  /* Without metadata the name and the action share one line. */
+  .template-list__table.app-flow-table > tbody > tr > td:first-child:nth-last-child(2) {
+    flex: 1 1 0;
+  }
+
+  .template-list__table.app-flow-table > tbody > tr > td:last-child {
+    margin-left: auto;
+  }
+}
+
+.template-list__pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.template-list__pagination span {
+  color: var(--bs-secondary-color);
+  font-size: 0.8125rem;
+}

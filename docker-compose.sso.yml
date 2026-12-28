@@ -1,0 +1,22 @@
+# Production SSO overlay: connects the API to the real university IdP.
+#
+# `scripts/deploy-prod.sh` adds this file when SAML_ENABLED=true in the server
+# .env. Setup guide: docs/EGYETEMI-SSO-BEKOTES.md. Local development against
+# the mock IdP uses docker-compose.saml-mock.yml instead; never combine them.
+services:
+  api:
+    environment:
+      SAML_ENABLED: "true"
+      SAML_SP_ENTITY_ID: ${SAML_SP_ENTITY_ID:?set SAML_SP_ENTITY_ID in .env}
+      SAML_SP_ACS_URL: ${SAML_SP_ACS_URL:?set SAML_SP_ACS_URL in .env}
+      SAML_SP_METADATA_URL: ${SAML_SP_METADATA_URL:?set SAML_SP_METADATA_URL in .env}
+      SAML_FRONTEND_BASE_URL: ${SAML_FRONTEND_BASE_URL:?set SAML_FRONTEND_BASE_URL in .env}
+      SAML_IDP_METADATA_PATH: /saml/idp-metadata.xml
+      SAML_SP_PRIVATE_KEY_PATH: /saml/sp.key
+      SAML_SP_CERT_PATH: /saml/sp.crt
+      SAML_JIT_PROVISIONING: ${SAML_JIT_PROVISIONING:-false}
+      # In-memory request-ID store: set to false when running several API replicas.
+      SAML_VALIDATE_IN_RESPONSE_TO: ${SAML_VALIDATE_IN_RESPONSE_TO:-true}
+      PROXY_SESSION_COOKIE_SECURE: "true"
+    volumes:
+      - ${SAML_SECRETS_DIR:?set SAML_SECRETS_DIR in .env}:/saml:ro

@@ -1,0 +1,62 @@
+{
+  "template_id": "hr-offboarding-demo",
+  "defaultPermission": "hidden",
+  "overrides": [
+    {
+      "roleName": "beado",
+      "stateIndex": 0,
+      "fieldKey": "*",
+      "permission": "write"
+    },
+    {
+      "roleName": "kozvetlen-vezeto",
+      "stateIndex": 1,
+      "fieldKey": "*",
+      "permission": "read"
+    },
+    {
+      "roleName": "human-eroforras-kollega",
+      "stateIndex": 2,
+      "fieldKey": "*",
+      "permission": "read"
+    },
+    {
+      "roleName": "human-eroforras-kollega",
+      "stateIndex": 2,
+      "fieldKey": [
+        "eszkozok_listaja",
+        "hozzaferes_lezaras_allapota",
+        "hr_megjegyzes"
+      ],
+      "permission": "write"
+    },
+    {
+      "roleName": "it-kollega",
+      "stateIndex": 3,
+      "fieldKey": "*",
+      "permission": "read"
+    },
+    {
+      "roleName": "it-kollega",
+      "stateIndex": 3,
+      "fieldKey": [
+        "eszkozok_listaja",
+        "hozzaferes_lezaras_allapota",
+        "it_megjegyzes"
+      ],
+      "permission": "write"
+    },
+    {
+      "roleName": "penzugyi-kollega",
+      "stateIndex": 4,
+      "fieldKey": "*",
+      "permission": "read"
+    },
+    {
+      "roleName": "penzugyi-kollega",
+      "stateIndex": 4,
+      "fieldKey": "penzugyi_megjegyzes",
+      "permission": "write"
+    }
+  ]
+}

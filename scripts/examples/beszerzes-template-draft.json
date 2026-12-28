@@ -1,0 +1,181 @@
+{
+  "roles": [
+    {
+      "roleName": "beado",
+      "displayName": "Beadó",
+      "cardinality": "single",
+      "required": false
+    },
+    {
+      "roleName": "szakmai",
+      "displayName": "Szakmai jóváhagyó",
+      "cardinality": "single",
+      "required": true
+    },
+    {
+      "roleName": "penzugy",
+      "displayName": "Pénzügyi ellenjegyző",
+      "cardinality": "single",
+      "required": true
+    },
+    {
+      "roleName": "irattar",
+      "displayName": "Iktató",
+      "cardinality": "single",
+      "required": true
+    }
+  ],
+  "schema_json": {
+    "title": "Beszerzési igény",
+    "description": "Eszköz- és anyagbeszerzés igénylése jóváhagyási lánccal.",
+    "type": "object",
+    "required": ["eszkoz_megnevezese", "becsult_osszeg"],
+    "properties": {
+      "igenylo_neve": {
+        "type": "string",
+        "title": "Igénylő neve"
+      },
+      "eszkoz_megnevezese": {
+        "type": "string",
+        "title": "Eszköz megnevezése"
+      },
+      "indoklas": {
+        "type": "string",
+        "title": "Indoklás"
+      },
+      "becsult_osszeg": {
+        "type": "number",
+        "title": "Becsült összeg (Ft)"
+      },
+      "szallitasi_hatarido": {
+        "type": "string",
+        "format": "date",
+        "title": "Szállítási határidő"
+      },
+      "arajanlat": {
+        "type": "array",
+        "title": "Árajánlat",
+        "items": {
+          "type": "object",
+          "properties": {
+            "fileId": {
+              "type": "string",
+              "title": "File ID"
+            },
+            "filenameDownload": {
+              "type": "string",
+              "title": "Filename"
+            },
+            "assetUrl": {
+              "type": "string",
+              "title": "Asset URL"
+            },
+            "mimeType": {
+              "type": "string",
+              "title": "MIME type"
+            },
+            "size": {
+              "type": "number",
+              "title": "Size"
+            },
+            "uploadedAt": {
+              "type": "string",
+              "title": "Uploaded at"
+            },
+            "uploadedBy": {
+              "type": "string",
+              "title": "Uploaded by"
+            }
+          }
+        }
+      },
+      "tetelsor": {
+        "type": "array",
+        "title": "Tételsor",
+        "items": {
+          "type": "object",
+          "properties": {
+            "tetel_megnevezese": {
+              "type": "string",
+              "title": "Tétel megnevezése"
+            },
+            "mennyiseg": {
+              "type": "number",
+              "title": "Mennyiség"
+            },
+            "netto_ar": {
+              "type": "number",
+              "title": "Nettó ár (Ft)"
+            }
+          }
+        }
+      },
+      "szakmai_dontes": {
+        "type": "string",
+        "title": "Szakmai döntés",
+        "enum": ["Jóváhagyva", "Elutasítva"]
+      },
+      "szakmai_megjegyzes": {
+        "type": "string",
+        "title": "Szakmai megjegyzés"
+      },
+      "penzugyi_dontes": {
+        "type": "string",
+        "title": "Pénzügyi döntés",
+        "enum": ["Ellenjegyezve", "Elutasítva"]
+      },
+      "penzugyi_megjegyzes": {
+        "type": "string",
+        "title": "Pénzügyi megjegyzés"
+      },
+      "iktatoszam": {
+        "type": "string",
+        "title": "Iktatószám"
+      }
+    }
+  },
+  "ui_schema_json": {
+    "indoklas": {
+      "ui:widget": "textarea"
+    },
+    "szakmai_megjegyzes": {
+      "ui:widget": "textarea"
+    },
+    "penzugyi_megjegyzes": {
+      "ui:widget": "textarea"
+    },
+    "arajanlat": {
+      "ui:field": "workflow-files",
+      "ui:options": {
+        "allowedMimeTypes": ["application/pdf", "image/*"],
+        "maxFileSize": 10
+      }
+    }
+  },
+  "states": [
+    {
+      "index": 0,
+      "name": "Igénylés",
+      "actor": "",
+      "ownerRoleName": "beado"
+    },
+    {
+      "index": 1,
+      "name": "Szakmai jóváhagyás",
+      "actor": "",
+      "ownerRoleName": "szakmai"
+    },
+    {
+      "index": 2,
+      "name": "Pénzügyi ellenjegyzés",
+      "actor": "",
+      "ownerRoleName": "penzugy"
+    },
+    {
+      "index": 3,
+      "name": "Iktatás",
+      "actor": "",
+      "ownerRoleName": "irattar"
+    }
+  ]
+}

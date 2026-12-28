@@ -1,0 +1,2051 @@
+{
+  "slug": "konferencia-tovabbkepzes",
+  "title": "Konferencia- és továbbképzési kérelem",
+  "description": "HR-előellenőrzés, párhuzamos szakmai és pénzügyi jóváhagyás, majd tanulmányi véglegesítés.",
+  "draft": {
+    "roles": [
+      {
+        "roleName": "beado",
+        "displayName": "Beadó",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "roleName": "hr",
+        "displayName": "HR-előellenőrző",
+        "cardinality": "multi",
+        "required": true
+      },
+      {
+        "roleName": "szakmai",
+        "displayName": "Szakmai jóváhagyó",
+        "cardinality": "multi",
+        "required": true
+      },
+      {
+        "roleName": "penzugy",
+        "displayName": "Pénzügyi jóváhagyó",
+        "cardinality": "multi",
+        "required": true
+      },
+      {
+        "roleName": "tanulmanyi",
+        "displayName": "Tanulmányi véglegesítő",
+        "cardinality": "multi",
+        "required": true
+      }
+    ],
+    "states": [
+      {
+        "index": 0,
+        "name": "Beadás",
+        "actor": "Beadó",
+        "ownerRoleName": "beado",
+        "ownerRoleNames": [
+          "beado"
+        ]
+      },
+      {
+        "index": 1,
+        "name": "HR-előellenőrzés",
+        "actor": "HR-előellenőrző",
+        "ownerRoleName": "hr",
+        "ownerRoleNames": [
+          "hr"
+        ]
+      },
+      {
+        "index": 2,
+        "name": "Párhuzamos szakmai és pénzügyi jóváhagyás",
+        "actor": "Szakmai jóváhagyó",
+        "ownerRoleName": "szakmai",
+        "ownerRoleNames": [
+          "szakmai",
+          "penzugy"
+        ],
+        "completionPolicy": {
+          "mode": "all-of"
+        }
+      },
+      {
+        "index": 3,
+        "name": "Tanulmányi véglegesítés",
+        "actor": "Tanulmányi véglegesítő",
+        "ownerRoleName": "tanulmanyi",
+        "ownerRoleNames": [
+          "tanulmanyi"
+        ]
+      },
+      {
+        "index": 4,
+        "name": "Lezárt",
+        "actor": "Beadó",
+        "ownerRoleName": "beado",
+        "ownerRoleNames": [
+          "beado"
+        ],
+        "isTerminal": true
+      }
+    ],
+    "schema_json": {
+      "type": "object",
+      "title": "Konferencia- és továbbképzési kérelem",
+      "description": "HR-előellenőrzés, párhuzamos szakmai és pénzügyi jóváhagyás, majd tanulmányi véglegesítés.",
+      "required": [
+        "igenylo_neve",
+        "rendezveny",
+        "helyszin",
+        "kezdo_nap",
+        "zaro_nap",
+        "szakmai_indoklas",
+        "koltsegtetelek"
+      ],
+      "properties": {
+        "igenylo_neve": {
+          "type": "string",
+          "title": "Igénylő neve"
+        },
+        "rendezveny": {
+          "type": "string",
+          "title": "Rendezvény vagy továbbképzés"
+        },
+        "helyszin": {
+          "type": "string",
+          "title": "Helyszín"
+        },
+        "kezdo_nap": {
+          "type": "string",
+          "title": "Kezdés",
+          "format": "date"
+        },
+        "zaro_nap": {
+          "type": "string",
+          "title": "Befejezés",
+          "format": "date"
+        },
+        "szakmai_indoklas": {
+          "type": "string",
+          "title": "Szakmai indoklás"
+        },
+        "koltsegtetelek": {
+          "type": "array",
+          "title": "Költségtételek",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "megnevezes",
+              "osszeg"
+            ],
+            "properties": {
+              "megnevezes": {
+                "type": "string",
+                "title": "Költségtétel"
+              },
+              "osszeg": {
+                "type": "number",
+                "title": "Összeg (Ft)",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "hr_megjegyzes": {
+          "type": "string",
+          "title": "HR-előellenőrzés megjegyzése"
+        },
+        "szakmai_velemeny": {
+          "type": "string",
+          "title": "Szakmai vélemény"
+        },
+        "penzugyi_keret": {
+          "type": "number",
+          "title": "Jóváhagyott pénzügyi keret (Ft)",
+          "minimum": 0
+        },
+        "penzugyi_megjegyzes": {
+          "type": "string",
+          "title": "Pénzügyi megjegyzés"
+        },
+        "veglegesitesi_megjegyzes": {
+          "type": "string",
+          "title": "Tanulmányi véglegesítés megjegyzése"
+        }
+      }
+    },
+    "ui_schema_json": {
+      "szakmai_indoklas": {
+        "ui:widget": "textarea"
+      },
+      "hr_megjegyzes": {
+        "ui:widget": "textarea"
+      },
+      "penzugyi_megjegyzes": {
+        "ui:widget": "textarea"
+      },
+      "veglegesitesi_megjegyzes": {
+        "ui:widget": "textarea"
+      }
+    },
+    "field_rules": [
+      {
+        "roleName": "beado",
+        "stateIndex": 0,
+        "fieldKey": "igenylo_neve",
+        "permission": "write"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 0,
+        "fieldKey": "rendezveny",
+        "permission": "write"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 0,
+        "fieldKey": "helyszin",
+        "permission": "write"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 0,
+        "fieldKey": "kezdo_nap",
+        "permission": "write"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 0,
+        "fieldKey": "zaro_nap",
+        "permission": "write"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 0,
+        "fieldKey": "szakmai_indoklas",
+        "permission": "write"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 0,
+        "fieldKey": "koltsegtetelek",
+        "permission": "write"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 0,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 0,
+        "fieldKey": "szakmai_velemeny",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 0,
+        "fieldKey": "penzugyi_keret",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 0,
+        "fieldKey": "penzugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 0,
+        "fieldKey": "veglegesitesi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 0,
+        "fieldKey": "igenylo_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 0,
+        "fieldKey": "rendezveny",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 0,
+        "fieldKey": "helyszin",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 0,
+        "fieldKey": "kezdo_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 0,
+        "fieldKey": "zaro_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 0,
+        "fieldKey": "szakmai_indoklas",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 0,
+        "fieldKey": "koltsegtetelek",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 0,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 0,
+        "fieldKey": "szakmai_velemeny",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 0,
+        "fieldKey": "penzugyi_keret",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 0,
+        "fieldKey": "penzugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 0,
+        "fieldKey": "veglegesitesi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 0,
+        "fieldKey": "igenylo_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 0,
+        "fieldKey": "rendezveny",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 0,
+        "fieldKey": "helyszin",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 0,
+        "fieldKey": "kezdo_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 0,
+        "fieldKey": "zaro_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 0,
+        "fieldKey": "szakmai_indoklas",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 0,
+        "fieldKey": "koltsegtetelek",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 0,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 0,
+        "fieldKey": "szakmai_velemeny",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 0,
+        "fieldKey": "penzugyi_keret",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 0,
+        "fieldKey": "penzugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 0,
+        "fieldKey": "veglegesitesi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 0,
+        "fieldKey": "igenylo_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 0,
+        "fieldKey": "rendezveny",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 0,
+        "fieldKey": "helyszin",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 0,
+        "fieldKey": "kezdo_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 0,
+        "fieldKey": "zaro_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 0,
+        "fieldKey": "szakmai_indoklas",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 0,
+        "fieldKey": "koltsegtetelek",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 0,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 0,
+        "fieldKey": "szakmai_velemeny",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 0,
+        "fieldKey": "penzugyi_keret",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 0,
+        "fieldKey": "penzugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 0,
+        "fieldKey": "veglegesitesi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 0,
+        "fieldKey": "igenylo_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 0,
+        "fieldKey": "rendezveny",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 0,
+        "fieldKey": "helyszin",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 0,
+        "fieldKey": "kezdo_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 0,
+        "fieldKey": "zaro_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 0,
+        "fieldKey": "szakmai_indoklas",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 0,
+        "fieldKey": "koltsegtetelek",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 0,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 0,
+        "fieldKey": "szakmai_velemeny",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 0,
+        "fieldKey": "penzugyi_keret",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 0,
+        "fieldKey": "penzugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 0,
+        "fieldKey": "veglegesitesi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 1,
+        "fieldKey": "igenylo_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 1,
+        "fieldKey": "rendezveny",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 1,
+        "fieldKey": "helyszin",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 1,
+        "fieldKey": "kezdo_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 1,
+        "fieldKey": "zaro_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 1,
+        "fieldKey": "szakmai_indoklas",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 1,
+        "fieldKey": "koltsegtetelek",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 1,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 1,
+        "fieldKey": "szakmai_velemeny",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 1,
+        "fieldKey": "penzugyi_keret",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 1,
+        "fieldKey": "penzugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 1,
+        "fieldKey": "veglegesitesi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 1,
+        "fieldKey": "igenylo_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 1,
+        "fieldKey": "rendezveny",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 1,
+        "fieldKey": "helyszin",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 1,
+        "fieldKey": "kezdo_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 1,
+        "fieldKey": "zaro_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 1,
+        "fieldKey": "szakmai_indoklas",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 1,
+        "fieldKey": "koltsegtetelek",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 1,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "write"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 1,
+        "fieldKey": "szakmai_velemeny",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 1,
+        "fieldKey": "penzugyi_keret",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 1,
+        "fieldKey": "penzugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 1,
+        "fieldKey": "veglegesitesi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 1,
+        "fieldKey": "igenylo_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 1,
+        "fieldKey": "rendezveny",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 1,
+        "fieldKey": "helyszin",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 1,
+        "fieldKey": "kezdo_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 1,
+        "fieldKey": "zaro_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 1,
+        "fieldKey": "szakmai_indoklas",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 1,
+        "fieldKey": "koltsegtetelek",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 1,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 1,
+        "fieldKey": "szakmai_velemeny",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 1,
+        "fieldKey": "penzugyi_keret",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 1,
+        "fieldKey": "penzugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 1,
+        "fieldKey": "veglegesitesi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 1,
+        "fieldKey": "igenylo_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 1,
+        "fieldKey": "rendezveny",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 1,
+        "fieldKey": "helyszin",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 1,
+        "fieldKey": "kezdo_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 1,
+        "fieldKey": "zaro_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 1,
+        "fieldKey": "szakmai_indoklas",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 1,
+        "fieldKey": "koltsegtetelek",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 1,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 1,
+        "fieldKey": "szakmai_velemeny",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 1,
+        "fieldKey": "penzugyi_keret",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 1,
+        "fieldKey": "penzugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 1,
+        "fieldKey": "veglegesitesi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 1,
+        "fieldKey": "igenylo_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 1,
+        "fieldKey": "rendezveny",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 1,
+        "fieldKey": "helyszin",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 1,
+        "fieldKey": "kezdo_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 1,
+        "fieldKey": "zaro_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 1,
+        "fieldKey": "szakmai_indoklas",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 1,
+        "fieldKey": "koltsegtetelek",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 1,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 1,
+        "fieldKey": "szakmai_velemeny",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 1,
+        "fieldKey": "penzugyi_keret",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 1,
+        "fieldKey": "penzugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 1,
+        "fieldKey": "veglegesitesi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 2,
+        "fieldKey": "igenylo_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 2,
+        "fieldKey": "rendezveny",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 2,
+        "fieldKey": "helyszin",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 2,
+        "fieldKey": "kezdo_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 2,
+        "fieldKey": "zaro_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 2,
+        "fieldKey": "szakmai_indoklas",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 2,
+        "fieldKey": "koltsegtetelek",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 2,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 2,
+        "fieldKey": "szakmai_velemeny",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 2,
+        "fieldKey": "penzugyi_keret",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 2,
+        "fieldKey": "penzugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 2,
+        "fieldKey": "veglegesitesi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 2,
+        "fieldKey": "igenylo_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 2,
+        "fieldKey": "rendezveny",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 2,
+        "fieldKey": "helyszin",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 2,
+        "fieldKey": "kezdo_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 2,
+        "fieldKey": "zaro_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 2,
+        "fieldKey": "szakmai_indoklas",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 2,
+        "fieldKey": "koltsegtetelek",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 2,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 2,
+        "fieldKey": "szakmai_velemeny",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 2,
+        "fieldKey": "penzugyi_keret",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 2,
+        "fieldKey": "penzugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 2,
+        "fieldKey": "veglegesitesi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 2,
+        "fieldKey": "igenylo_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 2,
+        "fieldKey": "rendezveny",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 2,
+        "fieldKey": "helyszin",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 2,
+        "fieldKey": "kezdo_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 2,
+        "fieldKey": "zaro_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 2,
+        "fieldKey": "szakmai_indoklas",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 2,
+        "fieldKey": "koltsegtetelek",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 2,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 2,
+        "fieldKey": "szakmai_velemeny",
+        "permission": "write"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 2,
+        "fieldKey": "penzugyi_keret",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 2,
+        "fieldKey": "penzugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 2,
+        "fieldKey": "veglegesitesi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 2,
+        "fieldKey": "igenylo_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 2,
+        "fieldKey": "rendezveny",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 2,
+        "fieldKey": "helyszin",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 2,
+        "fieldKey": "kezdo_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 2,
+        "fieldKey": "zaro_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 2,
+        "fieldKey": "szakmai_indoklas",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 2,
+        "fieldKey": "koltsegtetelek",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 2,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 2,
+        "fieldKey": "szakmai_velemeny",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 2,
+        "fieldKey": "penzugyi_keret",
+        "permission": "write"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 2,
+        "fieldKey": "penzugyi_megjegyzes",
+        "permission": "write"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 2,
+        "fieldKey": "veglegesitesi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 2,
+        "fieldKey": "igenylo_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 2,
+        "fieldKey": "rendezveny",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 2,
+        "fieldKey": "helyszin",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 2,
+        "fieldKey": "kezdo_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 2,
+        "fieldKey": "zaro_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 2,
+        "fieldKey": "szakmai_indoklas",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 2,
+        "fieldKey": "koltsegtetelek",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 2,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 2,
+        "fieldKey": "szakmai_velemeny",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 2,
+        "fieldKey": "penzugyi_keret",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 2,
+        "fieldKey": "penzugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 2,
+        "fieldKey": "veglegesitesi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 3,
+        "fieldKey": "igenylo_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 3,
+        "fieldKey": "rendezveny",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 3,
+        "fieldKey": "helyszin",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 3,
+        "fieldKey": "kezdo_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 3,
+        "fieldKey": "zaro_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 3,
+        "fieldKey": "szakmai_indoklas",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 3,
+        "fieldKey": "koltsegtetelek",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 3,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 3,
+        "fieldKey": "szakmai_velemeny",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 3,
+        "fieldKey": "penzugyi_keret",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 3,
+        "fieldKey": "penzugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 3,
+        "fieldKey": "veglegesitesi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 3,
+        "fieldKey": "igenylo_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 3,
+        "fieldKey": "rendezveny",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 3,
+        "fieldKey": "helyszin",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 3,
+        "fieldKey": "kezdo_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 3,
+        "fieldKey": "zaro_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 3,
+        "fieldKey": "szakmai_indoklas",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 3,
+        "fieldKey": "koltsegtetelek",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 3,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 3,
+        "fieldKey": "szakmai_velemeny",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 3,
+        "fieldKey": "penzugyi_keret",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 3,
+        "fieldKey": "penzugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 3,
+        "fieldKey": "veglegesitesi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 3,
+        "fieldKey": "igenylo_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 3,
+        "fieldKey": "rendezveny",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 3,
+        "fieldKey": "helyszin",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 3,
+        "fieldKey": "kezdo_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 3,
+        "fieldKey": "zaro_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 3,
+        "fieldKey": "szakmai_indoklas",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 3,
+        "fieldKey": "koltsegtetelek",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 3,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 3,
+        "fieldKey": "szakmai_velemeny",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 3,
+        "fieldKey": "penzugyi_keret",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 3,
+        "fieldKey": "penzugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 3,
+        "fieldKey": "veglegesitesi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 3,
+        "fieldKey": "igenylo_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 3,
+        "fieldKey": "rendezveny",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 3,
+        "fieldKey": "helyszin",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 3,
+        "fieldKey": "kezdo_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 3,
+        "fieldKey": "zaro_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 3,
+        "fieldKey": "szakmai_indoklas",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 3,
+        "fieldKey": "koltsegtetelek",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 3,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 3,
+        "fieldKey": "szakmai_velemeny",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 3,
+        "fieldKey": "penzugyi_keret",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 3,
+        "fieldKey": "penzugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 3,
+        "fieldKey": "veglegesitesi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 3,
+        "fieldKey": "igenylo_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 3,
+        "fieldKey": "rendezveny",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 3,
+        "fieldKey": "helyszin",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 3,
+        "fieldKey": "kezdo_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 3,
+        "fieldKey": "zaro_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 3,
+        "fieldKey": "szakmai_indoklas",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 3,
+        "fieldKey": "koltsegtetelek",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 3,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 3,
+        "fieldKey": "szakmai_velemeny",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 3,
+        "fieldKey": "penzugyi_keret",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 3,
+        "fieldKey": "penzugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 3,
+        "fieldKey": "veglegesitesi_megjegyzes",
+        "permission": "write"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 4,
+        "fieldKey": "igenylo_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 4,
+        "fieldKey": "rendezveny",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 4,
+        "fieldKey": "helyszin",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 4,
+        "fieldKey": "kezdo_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 4,
+        "fieldKey": "zaro_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 4,
+        "fieldKey": "szakmai_indoklas",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 4,
+        "fieldKey": "koltsegtetelek",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 4,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 4,
+        "fieldKey": "szakmai_velemeny",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 4,
+        "fieldKey": "penzugyi_keret",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 4,
+        "fieldKey": "penzugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 4,
+        "fieldKey": "veglegesitesi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 4,
+        "fieldKey": "igenylo_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 4,
+        "fieldKey": "rendezveny",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 4,
+        "fieldKey": "helyszin",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 4,
+        "fieldKey": "kezdo_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 4,
+        "fieldKey": "zaro_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 4,
+        "fieldKey": "szakmai_indoklas",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 4,
+        "fieldKey": "koltsegtetelek",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 4,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 4,
+        "fieldKey": "szakmai_velemeny",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 4,
+        "fieldKey": "penzugyi_keret",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 4,
+        "fieldKey": "penzugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "hr",
+        "stateIndex": 4,
+        "fieldKey": "veglegesitesi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 4,
+        "fieldKey": "igenylo_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 4,
+        "fieldKey": "rendezveny",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 4,
+        "fieldKey": "helyszin",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 4,
+        "fieldKey": "kezdo_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 4,
+        "fieldKey": "zaro_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 4,
+        "fieldKey": "szakmai_indoklas",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 4,
+        "fieldKey": "koltsegtetelek",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 4,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 4,
+        "fieldKey": "szakmai_velemeny",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 4,
+        "fieldKey": "penzugyi_keret",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 4,
+        "fieldKey": "penzugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "szakmai",
+        "stateIndex": 4,
+        "fieldKey": "veglegesitesi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 4,
+        "fieldKey": "igenylo_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 4,
+        "fieldKey": "rendezveny",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 4,
+        "fieldKey": "helyszin",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 4,
+        "fieldKey": "kezdo_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 4,
+        "fieldKey": "zaro_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 4,
+        "fieldKey": "szakmai_indoklas",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 4,
+        "fieldKey": "koltsegtetelek",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 4,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 4,
+        "fieldKey": "szakmai_velemeny",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 4,
+        "fieldKey": "penzugyi_keret",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 4,
+        "fieldKey": "penzugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "penzugy",
+        "stateIndex": 4,
+        "fieldKey": "veglegesitesi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 4,
+        "fieldKey": "igenylo_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 4,
+        "fieldKey": "rendezveny",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 4,
+        "fieldKey": "helyszin",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 4,
+        "fieldKey": "kezdo_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 4,
+        "fieldKey": "zaro_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 4,
+        "fieldKey": "szakmai_indoklas",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 4,
+        "fieldKey": "koltsegtetelek",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 4,
+        "fieldKey": "hr_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 4,
+        "fieldKey": "szakmai_velemeny",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 4,
+        "fieldKey": "penzugyi_keret",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 4,
+        "fieldKey": "penzugyi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "tanulmanyi",
+        "stateIndex": 4,
+        "fieldKey": "veglegesitesi_megjegyzes",
+        "permission": "read"
+      }
+    ],
+    "role_transition_settings": [
+      {
+        "roleName": "beado",
+        "allowStatusJump": false
+      },
+      {
+        "roleName": "hr",
+        "allowStatusJump": false
+      },
+      {
+        "roleName": "szakmai",
+        "allowStatusJump": false
+      },
+      {
+        "roleName": "penzugy",
+        "allowStatusJump": false
+      },
+      {
+        "roleName": "tanulmanyi",
+        "allowStatusJump": false
+      }
+    ]
+  },
+  "bindings": {
+    "hr": {
+      "type": "group",
+      "ref": "hr-ugyintezok"
+    },
+    "szakmai": {
+      "type": "group",
+      "ref": "vezetok"
+    },
+    "penzugy": {
+      "type": "group",
+      "ref": "penzugy"
+    },
+    "tanulmanyi": {
+      "type": "department",
+      "ref": "tanulmanyi"
+    }
+  },
+  "sampleFormData": {
+    "igenylo_neve": "Nagy Ferenc",
+    "rendezveny": "Egyetemi oktatásmódszertani konferencia",
+    "helyszin": "Győr",
+    "kezdo_nap": "2026-11-12",
+    "zaro_nap": "2026-11-13",
+    "szakmai_indoklas": "A kurzusok fejlesztését támogató módszertani továbbképzés.",
+    "koltsegtetelek": [
+      {
+        "megnevezes": "Részvételi díj",
+        "osszeg": 45000
+      },
+      {
+        "megnevezes": "Utazás",
+        "osszeg": 10000
+      }
+    ]
+  }
+}

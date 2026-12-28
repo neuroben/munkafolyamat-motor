@@ -1,0 +1,349 @@
+{
+  "roles": [
+    {
+      "roleName": "beado",
+      "displayName": "Beado",
+      "cardinality": "single",
+      "required": true
+    },
+    {
+      "roleName": "szakmai-jovahagyo",
+      "displayName": "Szakmai jovahagyo",
+      "cardinality": "single",
+      "required": true
+    },
+    {
+      "roleName": "adatellenorzo",
+      "displayName": "Adatellenorzo",
+      "cardinality": "single",
+      "required": true
+    },
+    {
+      "roleName": "irattar",
+      "displayName": "Irattar",
+      "cardinality": "single",
+      "required": true
+    },
+    {
+      "roleName": "penzugy",
+      "displayName": "Penzugy",
+      "cardinality": "single",
+      "required": true
+    }
+  ],
+  "schema_json": {
+    "title": "Permission demo - mixed inputs",
+    "description": "Demo workflow kulonbozo mezokkel es tesztelheto file permission szabalyokkal.",
+    "type": "object",
+    "required": [
+      "kerelmezo_nev",
+      "kerelmezo_email",
+      "igeny_tipus",
+      "prioritas",
+      "esemeny_datuma",
+      "teljesitesi_hatarido",
+      "hozzajarulas",
+      "fo_melleklet",
+      "kapcsolodo_tetelek"
+    ],
+    "properties": {
+      "kerelmezo_nev": {
+        "type": "string",
+        "title": "Kerelmezo neve"
+      },
+      "kerelmezo_email": {
+        "type": "string",
+        "format": "email",
+        "title": "Kerelmezo email"
+      },
+      "igeny_tipus": {
+        "type": "string",
+        "title": "Igeny tipusa",
+        "enum": [
+          "Uj igeny",
+          "Modositas",
+          "Adatpotlas"
+        ]
+      },
+      "prioritas": {
+        "type": "string",
+        "title": "Prioritas",
+        "enum": [
+          "Normal",
+          "Surgos",
+          "Kritikus"
+        ]
+      },
+      "esemeny_datuma": {
+        "type": "string",
+        "format": "date",
+        "title": "Esemeny datuma"
+      },
+      "teljesitesi_hatarido": {
+        "type": "string",
+        "format": "date",
+        "title": "Teljesitesi hatarido"
+      },
+      "hozzajarulas": {
+        "type": "boolean",
+        "title": "Nyilatkozat elfogadva",
+        "default": false
+      },
+      "fo_melleklet": {
+        "type": "array",
+        "title": "Fo melleklet",
+        "items": {
+          "type": "object",
+          "properties": {
+            "fileId": {
+              "type": "string",
+              "title": "File ID"
+            },
+            "filenameDownload": {
+              "type": "string",
+              "title": "Filename"
+            },
+            "assetUrl": {
+              "type": "string",
+              "title": "Asset URL"
+            },
+            "mimeType": {
+              "type": "string",
+              "title": "MIME type"
+            },
+            "size": {
+              "type": "number",
+              "title": "Size"
+            },
+            "uploadedAt": {
+              "type": "string",
+              "title": "Uploaded at"
+            },
+            "uploadedBy": {
+              "type": "string",
+              "title": "Uploaded by"
+            }
+          }
+        }
+      },
+      "kapcsolodo_tetelek": {
+        "type": "array",
+        "title": "Kapcsolodo tetelek",
+        "items": {
+          "type": "object",
+          "required": [
+            "tetel_nev",
+            "aktiv",
+            "tetel_hatarido"
+          ],
+          "properties": {
+            "tetel_nev": {
+              "type": "string",
+              "title": "Tetel neve"
+            },
+            "aktiv": {
+              "type": "boolean",
+              "title": "Aktiv tetel",
+              "default": true
+            },
+            "tetel_hatarido": {
+              "type": "string",
+              "format": "date",
+              "title": "Tetel hatarido"
+            },
+            "tetel_melleklet": {
+              "type": "array",
+              "title": "Tetel melleklet",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "fileId": {
+                    "type": "string",
+                    "title": "File ID"
+                  },
+                  "filenameDownload": {
+                    "type": "string",
+                    "title": "Filename"
+                  },
+                  "assetUrl": {
+                    "type": "string",
+                    "title": "Asset URL"
+                  },
+                  "mimeType": {
+                    "type": "string",
+                    "title": "MIME type"
+                  },
+                  "size": {
+                    "type": "number",
+                    "title": "Size"
+                  },
+                  "uploadedAt": {
+                    "type": "string",
+                    "title": "Uploaded at"
+                  },
+                  "uploadedBy": {
+                    "type": "string",
+                    "title": "Uploaded by"
+                  }
+                }
+              }
+            },
+            "megjegyzes": {
+              "type": "string",
+              "title": "Megjegyzes"
+            }
+          }
+        }
+      },
+      "dokumentum_statusz": {
+        "type": "string",
+        "title": "Dokumentum statusz",
+        "enum": [
+          "Elokeszites alatt",
+          "Hianyos",
+          "Rendben"
+        ]
+      },
+      "szakmai_dontes": {
+        "type": "string",
+        "title": "Szakmai dontes",
+        "enum": [
+          "Jovahagyva",
+          "Hianypotlas kell",
+          "Elutasitva"
+        ]
+      },
+      "szakmai_megjegyzes": {
+        "type": "string",
+        "title": "Szakmai megjegyzes"
+      },
+      "ellenorzo_jegyzet": {
+        "type": "string",
+        "title": "Ellenorzo jegyzet"
+      },
+      "irattari_jegyzet": {
+        "type": "string",
+        "title": "Irattari jegyzet"
+      },
+      "penzugyi_allapot": {
+        "type": "string",
+        "title": "Penzugyi allapot",
+        "enum": [
+          "Nincs megkezdve",
+          "Ellenorzes alatt",
+          "Lezarva"
+        ]
+      },
+      "penzugyi_jegyzet": {
+        "type": "string",
+        "title": "Penzugyi jegyzet"
+      },
+      "lezaras_datuma": {
+        "type": "string",
+        "format": "date",
+        "title": "Lezaras datuma"
+      }
+    }
+  },
+  "ui_schema_json": {
+    "ui:order": [
+      "kerelmezo_nev",
+      "kerelmezo_email",
+      "igeny_tipus",
+      "prioritas",
+      "esemeny_datuma",
+      "teljesitesi_hatarido",
+      "hozzajarulas",
+      "fo_melleklet",
+      "kapcsolodo_tetelek",
+      "dokumentum_statusz",
+      "szakmai_dontes",
+      "szakmai_megjegyzes",
+      "ellenorzo_jegyzet",
+      "irattari_jegyzet",
+      "penzugyi_allapot",
+      "penzugyi_jegyzet",
+      "lezaras_datuma"
+    ],
+    "fo_melleklet": {
+      "ui:field": "workflow-files",
+      "ui:options": {
+        "allowedMimeTypes": [
+          "application/pdf",
+          "image/*"
+        ]
+      }
+    },
+    "kapcsolodo_tetelek": {
+      "items": {
+        "ui:order": [
+          "tetel_nev",
+          "aktiv",
+          "tetel_hatarido",
+          "tetel_melleklet",
+          "megjegyzes"
+        ],
+        "tetel_melleklet": {
+          "ui:field": "workflow-files",
+          "ui:options": {
+            "allowedMimeTypes": [
+              "application/pdf",
+              "image/*",
+              "text/plain"
+            ]
+          }
+        }
+      }
+    },
+    "szakmai_megjegyzes": {
+      "ui:widget": "textarea"
+    },
+    "ellenorzo_jegyzet": {
+      "ui:widget": "textarea"
+    },
+    "irattari_jegyzet": {
+      "ui:widget": "textarea"
+    },
+    "penzugyi_jegyzet": {
+      "ui:widget": "textarea"
+    }
+  },
+  "states": [
+    {
+      "index": 0,
+      "name": "Draft",
+      "actor": "",
+      "ownerRoleName": "beado"
+    },
+    {
+      "index": 1,
+      "name": "Szakmai jovahagyas",
+      "actor": "",
+      "ownerRoleName": "szakmai-jovahagyo"
+    },
+    {
+      "index": 2,
+      "name": "Adatellenorzes",
+      "actor": "",
+      "ownerRoleName": "adatellenorzo"
+    },
+    {
+      "index": 3,
+      "name": "Irattari atnezes",
+      "actor": "",
+      "ownerRoleName": "irattar"
+    },
+    {
+      "index": 4,
+      "name": "Penzugyi lezaras",
+      "actor": "",
+      "ownerRoleName": "penzugy"
+    },
+    {
+      "index": 5,
+      "name": "Lezart",
+      "actor": "",
+      "isTerminal": true
+    }
+  ]
+}

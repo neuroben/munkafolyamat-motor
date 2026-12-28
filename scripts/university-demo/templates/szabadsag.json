@@ -1,0 +1,386 @@
+{
+  "slug": "szabadsagigenyles",
+  "title": "Szabadságigénylés",
+  "description": "Egyetemi munkatárs szabadságának igénylése és vezetői jóváhagyása.",
+  "draft": {
+    "roles": [
+      {
+        "roleName": "beado",
+        "displayName": "Beadó",
+        "cardinality": "single",
+        "required": false
+      },
+      {
+        "roleName": "vezeto",
+        "displayName": "Vezetői jóváhagyó",
+        "cardinality": "multi",
+        "required": true
+      }
+    ],
+    "states": [
+      {
+        "index": 0,
+        "name": "Beadás",
+        "actor": "Beadó",
+        "ownerRoleName": "beado",
+        "ownerRoleNames": [
+          "beado"
+        ]
+      },
+      {
+        "index": 1,
+        "name": "Vezetői jóváhagyás",
+        "actor": "Vezetői jóváhagyó",
+        "ownerRoleName": "vezeto",
+        "ownerRoleNames": [
+          "vezeto"
+        ]
+      },
+      {
+        "index": 2,
+        "name": "Lezárt",
+        "actor": "Beadó",
+        "ownerRoleName": "beado",
+        "ownerRoleNames": [
+          "beado"
+        ],
+        "isTerminal": true
+      }
+    ],
+    "schema_json": {
+      "type": "object",
+      "title": "Szabadságigénylés",
+      "description": "Egyetemi munkatárs szabadságának igénylése és vezetői jóváhagyása.",
+      "required": [
+        "igenylo_neve",
+        "szervezet",
+        "kezdo_nap",
+        "zaro_nap",
+        "szabadsag_tipusa"
+      ],
+      "properties": {
+        "igenylo_neve": {
+          "type": "string",
+          "title": "Igénylő neve"
+        },
+        "szervezet": {
+          "type": "string",
+          "title": "Szervezeti egység"
+        },
+        "kezdo_nap": {
+          "type": "string",
+          "title": "Szabadság első napja",
+          "format": "date"
+        },
+        "zaro_nap": {
+          "type": "string",
+          "title": "Szabadság utolsó napja",
+          "format": "date"
+        },
+        "szabadsag_tipusa": {
+          "type": "string",
+          "title": "Szabadság típusa",
+          "enum": [
+            "Éves rendes szabadság",
+            "Tanulmányi szabadság",
+            "Fizetés nélküli szabadság"
+          ]
+        },
+        "helyettesites": {
+          "type": "string",
+          "title": "Helyettesítés"
+        },
+        "vezetoi_megjegyzes": {
+          "type": "string",
+          "title": "Vezetői megjegyzés"
+        }
+      }
+    },
+    "ui_schema_json": {
+      "helyettesites": {
+        "ui:widget": "textarea"
+      },
+      "vezetoi_megjegyzes": {
+        "ui:widget": "textarea"
+      }
+    },
+    "field_rules": [
+      {
+        "roleName": "beado",
+        "stateIndex": 0,
+        "fieldKey": "igenylo_neve",
+        "permission": "write"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 0,
+        "fieldKey": "szervezet",
+        "permission": "write"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 0,
+        "fieldKey": "kezdo_nap",
+        "permission": "write"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 0,
+        "fieldKey": "zaro_nap",
+        "permission": "write"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 0,
+        "fieldKey": "szabadsag_tipusa",
+        "permission": "write"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 0,
+        "fieldKey": "helyettesites",
+        "permission": "write"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 0,
+        "fieldKey": "vezetoi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "vezeto",
+        "stateIndex": 0,
+        "fieldKey": "igenylo_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "vezeto",
+        "stateIndex": 0,
+        "fieldKey": "szervezet",
+        "permission": "read"
+      },
+      {
+        "roleName": "vezeto",
+        "stateIndex": 0,
+        "fieldKey": "kezdo_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "vezeto",
+        "stateIndex": 0,
+        "fieldKey": "zaro_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "vezeto",
+        "stateIndex": 0,
+        "fieldKey": "szabadsag_tipusa",
+        "permission": "read"
+      },
+      {
+        "roleName": "vezeto",
+        "stateIndex": 0,
+        "fieldKey": "helyettesites",
+        "permission": "read"
+      },
+      {
+        "roleName": "vezeto",
+        "stateIndex": 0,
+        "fieldKey": "vezetoi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 1,
+        "fieldKey": "igenylo_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 1,
+        "fieldKey": "szervezet",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 1,
+        "fieldKey": "kezdo_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 1,
+        "fieldKey": "zaro_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 1,
+        "fieldKey": "szabadsag_tipusa",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 1,
+        "fieldKey": "helyettesites",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 1,
+        "fieldKey": "vezetoi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "vezeto",
+        "stateIndex": 1,
+        "fieldKey": "igenylo_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "vezeto",
+        "stateIndex": 1,
+        "fieldKey": "szervezet",
+        "permission": "read"
+      },
+      {
+        "roleName": "vezeto",
+        "stateIndex": 1,
+        "fieldKey": "kezdo_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "vezeto",
+        "stateIndex": 1,
+        "fieldKey": "zaro_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "vezeto",
+        "stateIndex": 1,
+        "fieldKey": "szabadsag_tipusa",
+        "permission": "read"
+      },
+      {
+        "roleName": "vezeto",
+        "stateIndex": 1,
+        "fieldKey": "helyettesites",
+        "permission": "read"
+      },
+      {
+        "roleName": "vezeto",
+        "stateIndex": 1,
+        "fieldKey": "vezetoi_megjegyzes",
+        "permission": "write"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 2,
+        "fieldKey": "igenylo_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 2,
+        "fieldKey": "szervezet",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 2,
+        "fieldKey": "kezdo_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 2,
+        "fieldKey": "zaro_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 2,
+        "fieldKey": "szabadsag_tipusa",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 2,
+        "fieldKey": "helyettesites",
+        "permission": "read"
+      },
+      {
+        "roleName": "beado",
+        "stateIndex": 2,
+        "fieldKey": "vezetoi_megjegyzes",
+        "permission": "read"
+      },
+      {
+        "roleName": "vezeto",
+        "stateIndex": 2,
+        "fieldKey": "igenylo_neve",
+        "permission": "read"
+      },
+      {
+        "roleName": "vezeto",
+        "stateIndex": 2,
+        "fieldKey": "szervezet",
+        "permission": "read"
+      },
+      {
+        "roleName": "vezeto",
+        "stateIndex": 2,
+        "fieldKey": "kezdo_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "vezeto",
+        "stateIndex": 2,
+        "fieldKey": "zaro_nap",
+        "permission": "read"
+      },
+      {
+        "roleName": "vezeto",
+        "stateIndex": 2,
+        "fieldKey": "szabadsag_tipusa",
+        "permission": "read"
+      },
+      {
+        "roleName": "vezeto",
+        "stateIndex": 2,
+        "fieldKey": "helyettesites",
+        "permission": "read"
+      },
+      {
+        "roleName": "vezeto",
+        "stateIndex": 2,
+        "fieldKey": "vezetoi_megjegyzes",
+        "permission": "read"
+      }
+    ],
+    "role_transition_settings": [
+      {
+        "roleName": "beado",
+        "allowStatusJump": false
+      },
+      {
+        "roleName": "vezeto",
+        "allowStatusJump": false
+      }
+    ]
+  },
+  "bindings": {
+    "vezeto": {
+      "type": "group",
+      "ref": "vezetok"
+    }
+  },
+  "sampleFormData": {
+    "igenylo_neve": "Nagy Ferenc",
+    "szervezet": "Műszaki Intézet",
+    "kezdo_nap": "2026-11-02",
+    "zaro_nap": "2026-11-06",
+    "szabadsag_tipusa": "Éves rendes szabadság",
+    "helyettesites": "Németh Orsolya"
+  }
+}

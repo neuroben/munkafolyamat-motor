@@ -1,0 +1,57 @@
+{
+  "defaultPermission": "hidden",
+  "overrides": [
+    {
+      "roleName": ["beado", "szakmai", "penzugy", "irattar"],
+      "stateIndex": "*",
+      "fieldKey": "*",
+      "permission": "read"
+    },
+    {
+      "roleName": "beado",
+      "stateIndex": 0,
+      "fieldKey": [
+        "igenylo_neve",
+        "eszkoz_megnevezese",
+        "indoklas",
+        "becsult_osszeg",
+        "szallitasi_hatarido",
+        "arajanlat",
+        "tetelsor"
+      ],
+      "permission": "write"
+    },
+    {
+      "roleName": "szakmai",
+      "stateIndex": 1,
+      "fieldKey": ["szakmai_dontes", "szakmai_megjegyzes"],
+      "permission": "write"
+    },
+    {
+      "roleName": "penzugy",
+      "stateIndex": 2,
+      "fieldKey": ["penzugyi_dontes", "penzugyi_megjegyzes"],
+      "permission": "write"
+    },
+    {
+      "roleName": "irattar",
+      "stateIndex": 3,
+      "fieldKey": ["iktatoszam"],
+      "permission": "write"
+    }
+  ],
+  "role_transition_settings": [
+    {
+      "roleName": "szakmai",
+      "allowStatusJump": false
+    },
+    {
+      "roleName": "penzugy",
+      "allowStatusJump": false
+    },
+    {
+      "roleName": "irattar",
+      "allowStatusJump": false
+    }
+  ]
+}

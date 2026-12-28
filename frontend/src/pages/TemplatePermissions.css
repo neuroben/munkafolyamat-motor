@@ -1,0 +1,245 @@
+/* Field permissions of one role: a row for each field, a column for each step. */
+.template-permissions,
+.template-permissions__content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem;
+}
+
+.template-permissions__role {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem 1.75rem;
+}
+
+.template-permissions__role-select {
+  flex: 0 1 20rem;
+}
+
+.template-permissions__jump {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: var(--app-control-height);
+}
+
+.permission-table {
+  margin-bottom: 0;
+}
+
+.permission-table.table > thead th {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: normal;
+}
+
+.permission-table > tbody > tr > * {
+  padding-block: 0.3rem;
+  vertical-align: middle;
+}
+
+.permission-table > tbody th {
+  font-weight: 600;
+}
+
+.permission-table > tbody th > span {
+  margin-right: 0.35rem;
+}
+
+.permission-table > tbody th > code {
+  color: var(--bs-secondary-color);
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+/* Sets every field of a step at once, so it stands apart from the fields. */
+.app-flow-table.permission-table > tbody > .permission-table__all {
+  background: var(--app-soft-bg);
+}
+
+.permission-table__scroll.table-responsive {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+/* The permission reads as text; its frame appears when it can be changed. */
+.permission-select {
+  width: 8.25rem;
+}
+
+.app-flow .permission-select .app-select__trigger:not(:hover, :focus-visible, .show) {
+  border-color: transparent;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.permission-select--hidden .app-select__trigger,
+.permission-select--mixed .app-select__trigger {
+  color: var(--bs-secondary-color);
+}
+
+.permission-select--write .app-select__trigger {
+  color: var(--app-btn-outline-primary-text);
+  font-weight: 600;
+}
+
+.permission-icon {
+  display: inline-block;
+  width: 0.95rem;
+  height: 0.95rem;
+  margin-right: 0.45rem;
+  background: currentColor;
+  mask: var(--permission-icon) center / contain no-repeat;
+  vertical-align: -0.12rem;
+}
+
+.permission-icon--hidden {
+  --permission-icon: url('/icons/permissions/hidden.svg');
+}
+
+.permission-icon--read {
+  --permission-icon: url('/icons/permissions/read.svg');
+}
+
+.permission-icon--write {
+  --permission-icon: url('/icons/permissions/write.svg');
+}
+
+.permission-icon--mixed {
+  --permission-icon: url('/icons/permissions/mixed.svg');
+}
+
+.template-permissions__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-weight: 600;
+}
+
+.template-permissions__toggle:hover {
+  color: var(--app-btn-outline-primary-text);
+}
+
+.template-permissions__toggle:focus-visible {
+  outline: 2px solid var(--app-btn-outline-primary-text);
+  outline-offset: 2px;
+}
+
+.template-permissions__toggle > svg {
+  color: var(--app-soft-color);
+  transition: transform 0.15s;
+}
+
+.template-permissions__toggle[aria-expanded='true'] > svg {
+  transform: rotate(90deg);
+}
+
+.template-permissions__schema {
+  margin-top: 0.5rem;
+  padding-left: 1rem;
+  border-left: 3px solid var(--app-border-strong);
+}
+
+.template-permissions__schema textarea {
+  font-size: 0.8125rem;
+}
+
+@media (min-width: 992px) {
+  .permission-table {
+    table-layout: fixed;
+  }
+
+  .permission-table > thead th:first-child {
+    width: 34%;
+  }
+
+  /* The select's own padding would push its text out of line with the heading. */
+  .permission-table .permission-select {
+    margin-left: -0.72rem;
+  }
+
+  /* The steps stay in view above a long list of fields. */
+  .permission-table > thead th {
+    position: sticky;
+    top: var(--app-navbar-height);
+    z-index: 2;
+    border-bottom: 0;
+    background: var(--app-page-bg);
+    box-shadow: inset 0 -1px var(--app-border-soft);
+    vertical-align: bottom;
+  }
+
+  /* Inside a sideways scrolling box only the field names can stay in view. */
+  .permission-table__scroll > .permission-table > thead th {
+    position: static;
+    width: 10rem;
+  }
+
+  .permission-table__scroll > .permission-table {
+    width: max-content;
+    min-width: 100%;
+  }
+
+  .permission-table__scroll > .permission-table > * > tr > :first-child {
+    position: sticky;
+    top: auto;
+    left: 0;
+    z-index: 1;
+    width: 18rem;
+    background: var(--app-page-bg);
+  }
+
+  .permission-table__scroll > .permission-table > tbody > .permission-table__all > :first-child {
+    background: linear-gradient(var(--app-soft-bg), var(--app-soft-bg)), var(--app-page-bg);
+  }
+}
+
+/* Narrow screens: the steps of a field are listed under its name. */
+@media (max-width: 991.98px) {
+  .permission-table > thead {
+    display: none;
+  }
+
+  .permission-table > tbody > tr {
+    display: block;
+    padding: 0.6rem var(--app-row-inset);
+    border-bottom: 1px solid var(--app-border-soft);
+  }
+
+  .permission-table.app-flow-table > tbody > tr > * {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.1rem 0;
+    border: 0;
+  }
+
+  .permission-table.app-flow-table > tbody > tr > th {
+    justify-content: flex-start;
+    gap: 0;
+    padding-bottom: 0.25rem;
+  }
+
+  .permission-table > tbody > tr > td::before {
+    min-width: 0;
+    font-size: 0.875rem;
+    content: attr(data-step);
+  }
+
+  .permission-select {
+    flex: none;
+  }
+
+  .template-permissions .app-action-bar .btn-primary {
+    flex-grow: 1;
+  }
+}
