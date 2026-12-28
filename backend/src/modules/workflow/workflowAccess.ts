@@ -150,6 +150,30 @@ export const readIdValue = (value: unknown): string => {
   return ''
 }
 
+type ParticipantKind = InstanceRoleAssignmentSource['type']
+
+/** One participant as it appears in `instance.participant_refs`. */
+export const formatParticipantRef = (kind: ParticipantKind, id: string): string => `|${kind}:${id}|`
+
+/**
+ * Everyone who may have a role in the instance, as text the database can
+ * search: `|user:<id>|group:<id>|`. The case list uses it to load only the
+ * instances that may concern a user. It names every possible participant,
+ * also those who left a group since, so it never decides about access.
+ * `backend/schema/backfill.sql` fills the same value for older instances.
+ */
+export const buildParticipantRefs = (actors: unknown): string => {
+  const refs = new Set<string>()
+  for (const state of getInstanceActorStates({ actors }, null)) {
+    const userIds = [...toActorIdList(state.actor), ...Object.values(state.roleActors ?? {}).flat()]
+    userIds.forEach((userId) => refs.add(`user:${userId.trim()}`))
+    Object.values(state.roleAssignmentSources ?? {}).forEach(({ type, sourceId }) => {
+      if (sourceId) refs.add(`${type}:${sourceId}`)
+    })
+  }
+  return `|${Array.from(refs, (ref) => `${ref}|`).join('')}`
+}
+
 export const resolveInstanceCreatorId = (instanceData: InstanceData | null | undefined): string => {
   if (!instanceData) {
     return ''

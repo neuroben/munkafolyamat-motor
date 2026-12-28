@@ -29,7 +29,7 @@ test('every collection requested by a backend service exists in the schema', () 
 
 test('gateway data contracts and custom user fields exist', () => {
   const contracts = {
-    instance: 'id,template_id,template_raw_schema_version_id,current_step_index,actors,state_history,created_by,is_closed,closed_at,date_created,date_updated,user_created,user_updated',
+    instance: 'id,template_id,template_raw_schema_version_id,current_step_index,actors,participant_refs,state_history,created_by,is_closed,closed_at,date_created,date_updated,user_created,user_updated',
     template: 'id,title,description,raw_schema_version,user_created,date_created',
     template_raw_schema_version: 'id,template_raw_schema,permission_schema,version_number,template_version,user_created,date_created',
     instance_view: 'id,instance_id,user_id,last_seen_at',

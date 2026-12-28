@@ -1,4 +1,5 @@
 import http from 'node:http'
+import Fastify from 'fastify'
 import { afterEach, describe, expect, it } from 'vitest'
 import { buildApp } from '../app/buildApp.js'
 import type { AvatarService } from '../modules/admin-users/avatarService.js'
@@ -58,6 +59,32 @@ afterEach(async () => {
 })
 
 describe('ProxyService', () => {
+  it('sends the length of the JSON body it writes, not the length it received', async () => {
+    const upstream = await startUpstream((request, response) => {
+      const chunks: Buffer[] = []
+      request.on('data', (chunk: Buffer) => chunks.push(chunk))
+      request.on('end', () => response.end(Buffer.concat(chunks)))
+    })
+    const proxyService = new ProxyService({ getAdminAuthorizationHeader: async () => '', invalidate: () => {} }, 'session')
+    const app = Fastify()
+    app.post('/echo', (request, reply) => proxyService.proxyRequest(request, reply, {
+      targetBaseUrl: upstream.baseUrl, upstreamPath: '/echo', authMode: 'none', label: 'test',
+    }))
+
+    try {
+      const baseUrl = await app.listen({ port: 0, host: '127.0.0.1' })
+      const response = await fetch(`${baseUrl}/echo`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: '{ "name": "\\u00c1gnes",  "ok": true }',
+        signal: AbortSignal.timeout(3000),
+      })
+      expect(await response.json()).toEqual({ name: 'Ágnes', ok: true })
+    } finally {
+      await app.close()
+    }
+  })
+
   it('streams requests upstream and adds the admin token only in admin mode', async () => {
     const upstream = await startUpstream((request, response) => {
       const chunks: Buffer[] = []

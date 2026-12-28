@@ -165,12 +165,14 @@ const buildLiveHarness = (options: {
   withDirectory?: boolean
   approvals?: Array<Record<string, unknown>>
   createdBy?: string
+  directoryFails?: boolean
 } = {}) => {
   const {
     liveGroupMembers = ['newcomer-9'],
     withDirectory = true,
     approvals = [],
     createdBy = 'creator-0',
+    directoryFails = false,
   } = options
   const patchPayloads: Record<string, unknown>[] = []
   const instance: Record<string, unknown> = {
@@ -207,7 +209,7 @@ const buildLiveHarness = (options: {
     },
     is_closed: false,
     closed_at: null,
-    instance_history: [],
+    state_history: [],
     template_id: { id: 'template-1', title: 'Test template', description: 'Desc' },
     template_raw_schema_version_id: {
       id: 'version-1',
@@ -228,6 +230,10 @@ const buildLiveHarness = (options: {
     resolveExistingActiveUserIds: vi.fn(async (ids: string[]) => new Set(ids)),
     resolveTagMemberUserIds: vi.fn(async () => ['departed-1']),
     resolveActiveMembersForTags,
+    listActiveTagIdsForUser: vi.fn(async (kind: string, userId: string) => {
+      if (directoryFails) throw new Error('directory down')
+      return kind === 'group' && liveGroupMembers.includes(userId) ? ['group-1'] : []
+    }),
   } as unknown as DirectoryService
   const fetchImplementation: typeof fetch = vi.fn(async (input, init) => {
     const url = String(input)
@@ -236,11 +242,6 @@ const buildLiveHarness = (options: {
       patchPayloads.push(payload)
       Object.assign(instance, payload)
       return new Response(JSON.stringify({ data: [{ id: 'instance-1' }] }), { status: 200 })
-    }
-    if (url.includes('fields=id%2Cinstance_history')) {
-      return new Response(JSON.stringify({
-        data: { id: 'instance-1', instance_history: instance.instance_history },
-      }), { status: 200 })
     }
     if (url.includes('/items/instance_view')) {
       return new Response(JSON.stringify({ data: [] }), { status: 200 })
@@ -255,7 +256,7 @@ const buildLiveHarness = (options: {
     withDirectory ? directory : undefined,
   )
 
-  return { service, instance, patchPayloads, resolveActiveMembersForTags }
+  return { service, instance, patchPayloads, resolveActiveMembersForTags, fetchImplementation }
 }
 
 describe('live tag membership (service)', () => {
@@ -356,6 +357,31 @@ describe('live tag membership (service)', () => {
     expect(newcomer.data[0]?.id).toBe('instance-1')
   })
 
+  it('asks the database only for the instances that may concern the user', async () => {
+    const { service, fetchImplementation } = buildLiveHarness()
+
+    await service.listAccessibleInstancesForUser('newcomer-9')
+
+    const urls = vi.mocked(fetchImplementation).mock.calls.map(([input]) => new URL(String(input)))
+    expect(urls).toHaveLength(1)
+    expect(JSON.parse(urls[0]?.searchParams.get('filter') ?? '')).toEqual({
+      _or: [
+        { created_by: { _eq: 'newcomer-9' } },
+        { _and: [{ created_by: { _null: true } }, { user_created: { _eq: 'newcomer-9' } }] },
+        { participant_refs: { _null: true } },
+        { participant_refs: { _contains: '|user:newcomer-9|' } },
+        { participant_refs: { _contains: '|group:group-1|' } },
+      ],
+    })
+  })
+
+  it('lists only named roles and own instances when the memberships cannot be loaded', async () => {
+    const { service } = buildLiveHarness({ directoryFails: true })
+
+    expect((await service.listAccessibleInstancesForUser('newcomer-9')).total).toBe(0)
+    expect((await service.listAccessibleInstancesForUser('creator-0')).total).toBe(1)
+  })
+
   it('stores per-role assignment sources at creation, including parallel states', async () => {
     let createdPayload: Record<string, unknown> | undefined
     const directory = {
@@ -404,6 +430,10 @@ describe('live tag membership (service)', () => {
         finance: { type: 'user', sourceId: 'user-2', sourceLabel: 'Finance', actorIds: ['user-2'] },
       },
     })
+
+    const refs = String(createdPayload?.participant_refs)
+    expect(refs).toContain('|group:group-1|')
+    expect(refs).toContain('|user:user-2|')
 
     const states = (createdPayload?.actors as { states: Array<Record<string, unknown>> }).states
     expect(states[1]).toMatchObject({
@@ -492,5 +522,22 @@ describe('DirectoryService.resolveActiveMembersForTags', () => {
 
     expect(readJson).not.toHaveBeenCalled()
     expect(result.size).toBe(0)
+  })
+})
+
+describe('DirectoryService.listActiveTagIdsForUser', () => {
+  it('returns the ids of the active tags the user belongs to', async () => {
+    const fetchImplementation: typeof fetch = vi.fn(async () => new Response(JSON.stringify({
+      data: [{ workflow_department_id: { id: 5 } }, { workflow_department_id: { id: 5 } }, { workflow_department_id: null }],
+    }), { status: 200 })) as typeof fetch
+    const service = new RealDirectoryService(new DirectusApiClient('http://directus:8055', tokenProvider, fetchImplementation))
+
+    await expect(service.listActiveTagIdsForUser('department', 'user-1')).resolves.toEqual(['5'])
+
+    const url = new URL(String(vi.mocked(fetchImplementation).mock.calls[0]?.[0]))
+    expect(url.pathname).toBe('/items/department_member')
+    expect(url.searchParams.get('filter[directus_user_id][id][_eq]')).toBe('user-1')
+    expect(url.searchParams.get('filter[directus_user_id][status][_eq]')).toBe('active')
+    expect(url.searchParams.get('filter[workflow_department_id][is_active][_eq]')).toBe('true')
   })
 })

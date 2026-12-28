@@ -115,7 +115,7 @@ describe('WorkflowInstanceService', () => {
       actors: { states: actors },
       is_closed: false,
       closed_at: null,
-      instance_history: [],
+      state_history: [],
       template_id: { id: 'template-1', title: 'Test template', description: 'Desc' },
       template_raw_schema_version_id: {
         id: 'version-1',
@@ -152,12 +152,6 @@ describe('WorkflowInstanceService', () => {
         patchPayloads.push(payload)
         Object.assign(instance, payload)
         return new Response(JSON.stringify({ data: [{ id: 'instance-1' }] }), { status: 200 })
-      }
-
-      if (String(input).includes('fields=id%2Cinstance_history')) {
-        return new Response(JSON.stringify({
-          data: { id: 'instance-1', instance_history: instance.instance_history },
-        }), { status: 200 })
       }
 
       return new Response(JSON.stringify({ data: instance }), { status: 200 })
@@ -1066,47 +1060,8 @@ describe('WorkflowInstanceService', () => {
     expect(result.data[0]?.isClosed).toBe(true)
   })
 
-  it('falls back to state_history when instance_history is unavailable', async () => {
-    const fetchImplementation: typeof fetch = vi.fn(async (input) => {
-      const url = String(input)
-
-      if (url.includes('fields=id%2Cinstance_history')) {
-        return new Response(
-          JSON.stringify({
-            errors: [
-              {
-                message: 'You don\'t have permission to access field "instance_history" in collection "instance" or it does not exist. Queried in root.',
-              },
-            ],
-          }),
-          {
-            status: 403,
-            headers: { 'Content-Type': 'application/json' },
-          },
-        )
-      }
-
-      if (url.includes('fields=id%2Cstate_history')) {
-        return new Response(
-          JSON.stringify({
-            data: {
-              id: 'instance-1',
-              state_history: [
-                {
-                  changedFields: {
-                    title: 'Hello',
-                  },
-                },
-              ],
-            },
-          }),
-          {
-            status: 200,
-            headers: { 'Content-Type': 'application/json' },
-          },
-        )
-      }
-
+  it('loads the instance together with its history in one request', async () => {
+    const fetchImplementation: typeof fetch = vi.fn(async () => {
       return new Response(
         JSON.stringify({
           data: {
@@ -1116,6 +1071,7 @@ describe('WorkflowInstanceService', () => {
             actors: {
               states: [],
             },
+            state_history: [{ changedFields: { title: 'Hello' } }],
             is_closed: false,
             template_id: {
               id: 'template-1',
@@ -1175,6 +1131,11 @@ describe('WorkflowInstanceService', () => {
     const view = await service.getAccessibleInstanceView('instance-1', 'user-1')
 
     expect(view.formData).toEqual({ title: 'Hello' })
+    const instanceUrls = vi.mocked(fetchImplementation).mock.calls
+      .map(([input]) => new URL(String(input)))
+      .filter((url) => url.pathname === '/items/instance/instance-1')
+    expect(instanceUrls).toHaveLength(1)
+    expect(instanceUrls[0]?.searchParams.get('fields')?.split(',')).toContain('state_history')
     expect(view.instance.state_history).toEqual([
       {
         changedFields: {
@@ -1187,21 +1148,6 @@ describe('WorkflowInstanceService', () => {
   it('returns is_closed true when instance is closed in view', async () => {
     const fetchImplementation: typeof fetch = vi.fn(async (input) => {
       const url = String(input)
-
-      if (url.includes('fields=id%2Cinstance_history')) {
-        return new Response(
-          JSON.stringify({
-            data: {
-              id: 'instance-1',
-              instance_history: [],
-            },
-          }),
-          {
-            status: 200,
-            headers: { 'Content-Type': 'application/json' },
-          },
-        )
-      }
 
       return new Response(
         JSON.stringify({
@@ -1285,10 +1231,6 @@ describe('WorkflowInstanceService', () => {
         return new Response(JSON.stringify({ data: [{ id: 'instance-1' }] }), { status: 200 })
       }
 
-      if (url.includes('fields=id%2Cinstance_history')) {
-        return new Response(JSON.stringify({ data: { id: 'instance-1', instance_history: [] } }), { status: 200 })
-      }
-
       return new Response(
         JSON.stringify({
           data: {
@@ -1352,24 +1294,6 @@ describe('WorkflowInstanceService', () => {
         return new Response(JSON.stringify({ data: [{ id: 'instance-1' }] }), { status: 200 })
       }
 
-      if (url.includes('fields=id%2Cinstance_history')) {
-        return new Response(JSON.stringify({
-          data: {
-            id: 'instance-1',
-            instance_history: [
-              {
-                timestamp: '2026-09-04T10:00:00.000Z',
-                user: 'user-1',
-                fromStateIndex: 0,
-                toStateIndex: 0,
-                changedFields: { title: 'Hello', secret: 's3cr3t' },
-                formData: { title: 'Hello', secret: 's3cr3t' },
-              },
-            ],
-          },
-        }), { status: 200 })
-      }
-
       return new Response(
         JSON.stringify({
           data: {
@@ -1381,6 +1305,16 @@ describe('WorkflowInstanceService', () => {
                 { index: 0, name: 'Draft', ownerRoleName: 'submitter', actor: ['user-1'] },
               ],
             },
+            state_history: [
+              {
+                timestamp: '2026-09-04T10:00:00.000Z',
+                user: 'user-1',
+                fromStateIndex: 0,
+                toStateIndex: 0,
+                changedFields: { title: 'Hello', secret: 's3cr3t' },
+                formData: { title: 'Hello', secret: 's3cr3t' },
+              },
+            ],
             is_closed: false,
             template_id: { id: 'template-1', title: 'Test template', description: 'Desc' },
             template_raw_schema_version_id: {
@@ -1429,7 +1363,7 @@ describe('WorkflowInstanceService', () => {
     // A filtered client omits hidden fields entirely: omission must mean
     // "unchanged" (no false 403) and the stored snapshot must keep them.
     await service.saveDraft('instance-1', 'user-1', { title: 'Hello again' })
-    const lastHistory = (patchBodies[patchBodies.length - 1]?.instance_history ?? []) as Array<Record<string, unknown>>
+    const lastHistory = (patchBodies[patchBodies.length - 1]?.state_history ?? []) as Array<Record<string, unknown>>
     const lastEntry = lastHistory[lastHistory.length - 1] as Record<string, unknown>
     expect(lastEntry?.formData).toMatchObject({ title: 'Hello again', secret: 's3cr3t' })
     expect(lastEntry?.changedFields).toEqual({ title: 'Hello again' })
@@ -1450,7 +1384,7 @@ describe('WorkflowInstanceService', () => {
 
     await service.transitionInstance('instance-1', 'user-1', 'approve', {})
 
-    const history = patchPayloads[0]?.instance_history as Array<Record<string, unknown>>
+    const history = patchPayloads[0]?.state_history as Array<Record<string, unknown>>
     expect(patchPayloads[0]).toMatchObject({ current_step_index: 2 })
     expect(history[0]).toMatchObject({
       fromStateIndex: 1,
@@ -1479,7 +1413,7 @@ describe('WorkflowInstanceService', () => {
 
     await service.transitionInstance('instance-1', 'user-1', 'approve', { targetStateIndex: 3 })
 
-    const history = patchPayloads[0]?.instance_history as Array<Record<string, unknown>>
+    const history = patchPayloads[0]?.state_history as Array<Record<string, unknown>>
     expect(patchPayloads[0]).toMatchObject({ current_step_index: 2 })
     expect(patchPayloads[0]).not.toHaveProperty('is_closed')
     expect(history[0]).toMatchObject({ decision: 'approved', statusJump: true })
@@ -1493,7 +1427,7 @@ describe('WorkflowInstanceService', () => {
       comment: 'Needs correction',
     })
 
-    const history = patchPayloads[0]?.instance_history as Array<Record<string, unknown>>
+    const history = patchPayloads[0]?.state_history as Array<Record<string, unknown>>
     expect(patchPayloads[0]).toMatchObject({ current_step_index: 0 })
     expect(history[0]).toMatchObject({
       fromStateIndex: 2,
@@ -1509,7 +1443,7 @@ describe('WorkflowInstanceService', () => {
 
     await service.transitionInstance('instance-1', 'user-1', 'reject', { targetStateIndex: 0 })
 
-    const history = patchPayloads[0]?.instance_history as Array<Record<string, unknown>>
+    const history = patchPayloads[0]?.state_history as Array<Record<string, unknown>>
     expect(history[0]).toMatchObject({ decision: 'rejected', statusJump: false })
   })
 
@@ -1519,9 +1453,6 @@ describe('WorkflowInstanceService', () => {
     const fetchImplementation: typeof fetch = vi.fn(async (input, init) => {
       if (init?.method === 'PATCH') {
         return new Response(JSON.stringify({ data: [{ id: 'instance-1' }] }), { status: 200 })
-      }
-      if (String(input).includes('fields=id%2Cinstance_history')) {
-        return new Response(JSON.stringify({ data: { id: 'instance-1', instance_history: [] } }), { status: 200 })
       }
       return new Response(JSON.stringify({
         data: {
@@ -1593,7 +1524,7 @@ describe('WorkflowInstanceService', () => {
 
     await service.transitionInstance('instance-1', 'user-1', 'close-approve', {})
 
-    const history = patchPayloads[0]?.instance_history as Array<Record<string, unknown>>
+    const history = patchPayloads[0]?.state_history as Array<Record<string, unknown>>
     expect(patchPayloads[0]).toMatchObject({
       current_step_index: 3,
       is_closed: true,
@@ -1625,9 +1556,6 @@ describe('WorkflowInstanceService', () => {
         if (init?.method === 'PATCH') {
           patchPayloads.push((JSON.parse(String(init.body)) as { data: Record<string, unknown> }).data)
           return new Response(JSON.stringify({ data: [{ id: 'instance-1' }] }), { status: 200 })
-        }
-        if (String(input).includes('fields=id%2Cinstance_history')) {
-          return new Response(JSON.stringify({ data: { id: 'instance-1', instance_history: [] } }), { status: 200 })
         }
         return new Response(JSON.stringify({
           data: {
@@ -1775,7 +1703,7 @@ describe('WorkflowInstanceService', () => {
       }
       const uiSchema = { count: { files: { 'ui:field': 'workflow-files' } } }
       const readSavedForm = (patch: Record<string, unknown> | undefined) =>
-        (patch?.instance_history as Array<Record<string, unknown>>).at(-1)?.formData
+        (patch?.state_history as Array<Record<string, unknown>>).at(-1)?.formData
 
       const readOnly = buildValidationHarness(schema, 0, uiSchema)
       await readOnly.service.saveDraft('instance-1', 'user-1', { title: 'A' })
@@ -1870,9 +1798,6 @@ describe('WorkflowInstanceService', () => {
           }
           patchPayloads.push(body)
           return new Response(JSON.stringify({ data: {} }), { status: 200 })
-        }
-        if (String(input).includes('fields=id%2Cinstance_history')) {
-          return new Response(JSON.stringify({ data: { id: 'instance-1', instance_history: [] } }), { status: 200 })
         }
         const flatActors = Array.from(new Set(Object.values(roleActors).flat()))
         const flatLastActors = Array.from(new Set(Object.values(lastActors).flat()))
@@ -2225,9 +2150,6 @@ describe('WorkflowInstanceService', () => {
   describe('step index integrity', () => {
     const buildStepHarness = (currentStepIndex: unknown) => {
       const fetchImplementation: typeof fetch = vi.fn(async (input) => {
-        if (String(input).includes('fields=id%2Cinstance_history')) {
-          return new Response(JSON.stringify({ data: { id: 'instance-1', instance_history: [] } }), { status: 200 })
-        }
         return new Response(JSON.stringify({
           data: {
             id: 'instance-1',
@@ -2299,20 +2221,13 @@ describe('WorkflowInstanceService', () => {
           return new Response(JSON.stringify({ data: receiptRows }), { status: 200 })
         }
 
-        if (url.includes('fields=id%2Cinstance_history')) {
-          return new Response(JSON.stringify({ data: { id: 'instance-9', instance_history: [historyEntry] } }), { status: 200 })
-        }
-
-        if (url.includes('fields=id%2Cstate_history')) {
-          return new Response(JSON.stringify({ data: { id: 'instance-9', state_history: [] } }), { status: 200 })
-        }
-
         return new Response(JSON.stringify({
           data: {
             id: 'instance-9',
             created_by: 'viewer-1',
             current_step_index: 0,
             actors: { states: [{ index: 0, name: 'Benyújtás', ownerRoleName: 'beado', actor: 'viewer-1' }] },
+            state_history: [historyEntry],
             is_closed: false,
             template_id: { id: 'template-9', title: 'T', description: '' },
             template_raw_schema_version_id: {
@@ -2370,6 +2285,30 @@ describe('WorkflowInstanceService', () => {
       }])
       expect(postedBodies).toHaveLength(0)
       expect(patchedBodies).toHaveLength(1)
+      expect(patchedBodies[0]?.url).toContain('/items/instance_view/7')
+    })
+
+    it('leaves the receipt alone when only the access is checked', async () => {
+      const { service, postedBodies, patchedBodies } = buildViewHarness([
+        { id: 7, last_seen_at: '2026-09-04T09:00:00.000' },
+      ])
+
+      const view = await service.getAccessibleInstanceView('instance-9', 'viewer-1', { recordSeen: false })
+
+      expect(view.formData).toEqual({ megjegyzes: 'Friss megjegyzés' })
+      expect(view.changedSinceSeen).toEqual({ seenAt: null, fields: [] })
+      expect(postedBodies).toHaveLength(0)
+      expect(patchedBodies).toHaveLength(0)
+    })
+
+    it('records the receipt once when a draft is saved', async () => {
+      const { service, patchedBodies } = buildViewHarness([{ id: 7, last_seen_at: '2026-09-04T11:00:00.000' }])
+
+      // Unchanged values: nothing is stored, but the returned form was seen.
+      const view = await service.saveDraft('instance-9', 'viewer-1', { megjegyzes: 'Friss megjegyzés' })
+
+      expect(view.changedSinceSeen).toEqual({ seenAt: '2026-09-04T11:00:00.000Z', fields: [] })
+      expect(patchedBodies).toHaveLength(1)
     })
 
     it('ignores the viewer’s own writes after the last view', async () => {
@@ -2411,8 +2350,7 @@ describe('WorkflowInstanceService', () => {
           }
 
           const data = (body?.data ?? {}) as Record<string, unknown>
-          const historyKey = 'instance_history' in data ? 'instance_history' : 'state_history'
-          const entries = (data as Record<string, unknown>)[historyKey]
+          const entries = data.state_history
           if (Array.isArray(entries)) {
             committedHistory.length = 0
             committedHistory.push(...(entries as Array<Record<string, unknown>>))
@@ -2430,7 +2368,7 @@ describe('WorkflowInstanceService', () => {
             actors: { states: [{ index: 0, name: 'Draft', ownerRoleName: 'submitter', actor: ['user-1'] }] },
             is_closed: false,
             closed_at: null,
-            instance_history: committedHistory,
+            state_history: committedHistory,
             template_id: { id: 'template-1', title: 'Test template', description: 'Desc' },
             template_raw_schema_version_id: {
               id: 'version-1',
@@ -2490,7 +2428,7 @@ describe('WorkflowInstanceService', () => {
             actors: { states: [{ index: 0, name: 'Draft', ownerRoleName: 'submitter', actor: ['user-1'] }] },
             is_closed: false,
             closed_at: null,
-            instance_history: [],
+            state_history: [],
             template_id: { id: 'template-1', title: 'Test template', description: 'Desc' },
             template_raw_schema_version_id: {
               id: 'version-1',
@@ -2559,7 +2497,7 @@ describe('WorkflowInstanceService', () => {
           },
           is_closed: false,
           closed_at: null,
-          instance_history: [{ timestamp: '2026-01-01T00:00:00.000Z', user: 'user-1', fromStateIndex: 0, toStateIndex: 1, formData: { amount: '100' } }],
+          state_history: [{ timestamp: '2026-01-01T00:00:00.000Z', user: 'user-1', fromStateIndex: 0, toStateIndex: 1, formData: { amount: '100' } }],
         }
         const receiptWrites: string[] = []
         let writes = 0
@@ -2601,7 +2539,7 @@ describe('WorkflowInstanceService', () => {
           return { formData: view.formData, expectedDateUpdated: view.instance.date_updated as string | null }
         }
         const storedFormData = () =>
-          (row.instance_history as Array<{ formData: Record<string, unknown> }>).at(-1)?.formData
+          (row.state_history as Array<{ formData: Record<string, unknown> }>).at(-1)?.formData
         return { service, open, row, storedFormData, receiptWrites }
       }
       const conflict = { statusCode: 409, code: 'WORKFLOW_CONCURRENT_MODIFICATION' }
@@ -2644,7 +2582,7 @@ describe('WorkflowInstanceService', () => {
           .rejects.toMatchObject(conflict)
         await expect(service.transitionInstance('instance-1', 'lead-2', 'approve', {})).resolves.toBeDefined()
         expect(row.current_step_index).toBe(1)
-        expect(row.instance_history).toHaveLength(2)
+        expect(row.state_history).toHaveLength(2)
       })
 
       it('does not mark the form as seen when it refuses an outdated page', async () => {
@@ -2675,7 +2613,7 @@ describe('WorkflowInstanceService', () => {
           service.saveDraft('instance-1', 'finance-1', { ...finance.formData, note: 'ok' }, finance.expectedDateUpdated),
         ])
         expect(results.map((result) => result.status).sort()).toEqual(['fulfilled', 'rejected'])
-        expect(row.instance_history).toHaveLength(2)
+        expect(row.state_history).toHaveLength(2)
       })
     })
 

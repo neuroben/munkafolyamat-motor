@@ -3,6 +3,7 @@ import {
   assertApprovableWorkflowFormData,
   assertNoDisallowedFieldChanges,
   assertValidWorkflowStepIndex,
+  buildParticipantRefs,
   buildWorkflowAccessContext,
   filterHistoryEntriesForAccess,
   findWorkflowProblems,
@@ -551,5 +552,30 @@ describe('findWorkflowProblems', () => {
     expect(find({ owners, rules: [...seen, ['beado', 1, 'g', 'write']] })).toEqual([])
     // Nobody may write it, so closing does not ask for it either.
     expect(find({ owners, rules: seen, required: ['g'] })).toEqual([])
+  })
+})
+
+describe('buildParticipantRefs', () => {
+  it('names every actor and assignment source once', () => {
+    expect(buildParticipantRefs({
+      states: [
+        { index: 0, ownerRoleName: 'submitter', actor: 'user-1' },
+        {
+          index: 1,
+          ownerRoleNames: ['reviewer', 'finance'],
+          actor: ['user-2', 'user-3'],
+          roleActors: { reviewer: ['user-2'], finance: ['user-3'] },
+          roleAssignmentSources: {
+            reviewer: { type: 'group', sourceId: '3' },
+            finance: { type: 'user', sourceId: 'user-3' },
+          },
+        },
+        { index: 2, ownerRoleName: '', actor: '', isTerminal: true },
+      ],
+    })).toBe('|user:user-1|user:user-2|user:user-3|group:3|')
+  })
+
+  it('stays searchable without any participant', () => {
+    expect(buildParticipantRefs(null)).toBe('|')
   })
 })

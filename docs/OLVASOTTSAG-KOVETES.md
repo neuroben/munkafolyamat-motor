@@ -6,7 +6,7 @@ Ha egy űrlap visszakerül valakihez, az látja, mely mezők változtak a legut�
 
 **Tárolás.** Az `instance_view` collection mezői: `instance_id`, `user_id`, `last_seen_at`. A `(instance_id, user_id)` pár egyedi. A példány vagy a felhasználó törlésekor a rekord is törlődik.
 
-**Írás.** A `WorkflowInstanceService` megnyitáskor beolvassa a felhasználó rekordját, kiszámítja a változásokat (`changedSinceSeen`), majd frissíti a `last_seen_at` értékét. A lépés hibája nem akadályozza a megnyitást, ilyenkor a válasz `{ seenAt: null, fields: [] }`.
+**Írás.** A `WorkflowInstanceService` megnyitáskor beolvassa a felhasználó rekordját, kiszámítja a változásokat (`changedSinceSeen`), majd frissíti a `last_seen_at` értékét. Mentés és döntés után a visszaadott űrlap számít megnyitásnak. A megjegyzések és a fájlok kérései nem módosítják a rekordot. A lépés hibája nem akadályozza a megnyitást, ilyenkor a válasz `{ seenAt: null, fields: [] }`.
 
 **Változások számítása.**
 

@@ -35,6 +35,7 @@ A többi felhasználói mezőt a Directus adja. Az SSO-azonosító a beépített
 - Az `instance.id` legfeljebb 64 karakteres szöveg: a sablon ékezet nélküli címe, az év és az éven belüli sorszám, például `szabadsagigenyles-2026-0042`. A korábban indított példányok megtartják a régi, véletlen végű azonosítójukat.
 - Az `instance.is_closed` nem nullázható logikai mező, alapértéke `false`.
 - A változó űrlapadatok és a párhuzamos szereplők állapota JSON-ban van: `template_raw_schema`, `permission_schema`, `actors`, `state_history`.
+- Az `instance.participant_refs` a példány lehetséges szereplői kereshető szövegként, például `|user:<id>|group:3|`. Indításkor készül az `actors` mezőből, és a Feladatok lista ezzel szűkíti az adatbázisban a lekérést. A hozzáférésről nem ez dönt: [BIZTONSAG.md](BIZTONSAG.md#élő-tagság).
 - A `template_raw_schema_version.template_version` UUID mezőt az átjáró a verzió létrehozásakor írja. Nincs idegen kulcsa, mert új sablonnál a verzió a sablonrekord előtt készül el.
 - Az `instance_view` a `(instance_id, user_id)` párra egyedi, a példány vagy a felhasználó törlésekor a rekord is törlődik.
 - A `user_profile_setting.user_id`, az `app_setting.key` és a címkék `slug` mezője egyedi. A tagsági párokat összetett egyedi index védi.

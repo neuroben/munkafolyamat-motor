@@ -126,6 +126,6 @@ export class CommentService {
   }
 
   private async assertCanOpenInstance(instanceId: string, userId: string) {
-    return this.workflowInstanceService.getAccessibleInstanceView(instanceId, userId)
+    return this.workflowInstanceService.getAccessibleInstanceView(instanceId, userId, { recordSeen: false })
   }
 }

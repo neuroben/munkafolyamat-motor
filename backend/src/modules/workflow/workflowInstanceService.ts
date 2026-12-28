@@ -8,6 +8,7 @@ import {
   assertNoDisallowedFieldChanges,
   assertValidWorkflowStepIndex,
   buildChangedFields,
+  buildParticipantRefs,
   buildWorkflowAccessContext,
   completeUnchangedFields,
   createNoAccessError,
@@ -26,6 +27,7 @@ import {
   getNextDynamicStateIndex,
   getRuntimeClosedState,
   findWorkflowProblems,
+  formatParticipantRef,
   getSubmitterRoleName,
   getTopLevelSchemaFieldKeys,
   isStateCompletionSatisfied,  isWorkflowInstanceClosed,
@@ -58,6 +60,8 @@ import type { AppSettingsService } from '../settings/appSettingsService.js'
 type RawRecord = Record<string, unknown>
 
 const MAX_INSTANCE_ID_ATTEMPTS = 5
+
+const TAG_KINDS: readonly DirectoryTagKind[] = ['group', 'department', 'project']
 
 /** The stored version of an instance; null until its first modification. */
 const readDateUpdatedValue = (instance: RawRecord): string | null => {
@@ -472,6 +476,7 @@ export class WorkflowInstanceService {
       current_step_index: 0,
       created_by: userId,
       actors: { states: actors, approvals: [] },
+      participant_refs: buildParticipantRefs({ states: actors }),
       date_created: new Date().toISOString(),
     }
 
@@ -723,6 +728,27 @@ export class WorkflowInstanceService {
       live.set(ref.roleName, members)
     }
     return live
+  }
+
+  /**
+   * The user's own active tags per kind. Fail-closed: a kind that fails to
+   * load has no entry, so its roles resolve to empty (deny).
+   */
+  private async loadOwnTagIds(userId: string): Promise<Map<DirectoryTagKind, string[]>> {
+    const tagIds = new Map<DirectoryTagKind, string[]>()
+    const directoryService = this.directoryService
+    if (!directoryService) {
+      return tagIds
+    }
+
+    await Promise.all(TAG_KINDS.map(async (kind) => {
+      try {
+        tagIds.set(kind, await directoryService.listActiveTagIdsForUser(kind, userId))
+      } catch {
+        // Fail-closed: roles of this kind resolve to empty (deny).
+      }
+    }))
+    return tagIds
   }
 
   private validateTemplateDraftPayload(
@@ -1002,7 +1028,17 @@ export class WorkflowInstanceService {
     })
   }
 
+  /**
+   * The database narrows the instances down to those that may concern the
+   * user, the access rule below decides on each of them. Instances without
+   * `participant_refs` are always loaded, so a missing value hides nothing.
+   */
   async listAccessibleInstancesForUser(userId: string, limit = 50, offset = 0): Promise<PaginatedResult<WorkflowInstanceSummary>> {
+    const ownTagIds = await this.loadOwnTagIds(userId)
+    const ownRefs = [
+      formatParticipantRef('user', userId),
+      ...Array.from(ownTagIds, ([kind, tagIds]) => tagIds.map((tagId) => formatParticipantRef(kind, tagId))).flat(),
+    ]
     const response = await this.directusApiClient.readJson<{ data?: RawRecord[] }>(
       '/items/instance',
       {
@@ -1020,6 +1056,14 @@ export class WorkflowInstanceService {
             'actors',
             'is_closed',
           ].join(','),
+          filter: JSON.stringify({
+            _or: [
+              { created_by: { _eq: userId } },
+              { _and: [{ created_by: { _null: true } }, { user_created: { _eq: userId } }] },
+              { participant_refs: { _null: true } },
+              ...ownRefs.map((ref) => ({ participant_refs: { _contains: ref } })),
+            ],
+          }),
           sort: 'date_created,id',
           limit: -1,
         },
@@ -1028,25 +1072,13 @@ export class WorkflowInstanceService {
     )
 
     const rawInstances = Array.isArray(response.data) ? response.data : []
-    // One batched membership resolution for the whole list (union of all
-    // referenced tags), then per-instance live maps for the summary filter.
-    const statesByInstance = new Map<string, InstanceActorState[]>()
-    const allTagRefs: TagRoleRef[] = []
-    for (const instance of rawInstances) {
-      const instanceId = String(instance.id ?? '')
-      if (!instanceId) {
-        continue
-      }
-      const states = getInstanceActorStates(instance, null)
-      statesByInstance.set(instanceId, states)
-      allTagRefs.push(...collectTagRoleRefs(states))
-    }
-    const tagMemberships = await this.loadTagMemberships(allTagRefs)
+    const ownMemberships = new Map(Array.from(ownTagIds, ([kind, tagIds]) =>
+      [kind, new Map(tagIds.map((tagId) => [tagId, [userId]]))] as const))
     const accessible = rawInstances
       .filter((instance) => this.canUserAccessInstanceSummary(
         instance,
         userId,
-        this.buildLiveRoleActors(statesByInstance.get(String(instance.id ?? '')) ?? [], tagMemberships),
+        this.buildLiveRoleActors(getInstanceActorStates(instance, null), ownMemberships),
       ))
       .map((instance) => ({
         id: String(instance.id ?? ''),
@@ -1068,8 +1100,16 @@ export class WorkflowInstanceService {
     return { data: paged, total, limit, offset }
   }
 
-  async getAccessibleInstanceView(instanceId: string, userId: string): Promise<WorkflowInstanceView> {
-    const state = await this.loadAuthorizedInstanceState(instanceId, userId)
+  /**
+   * `recordSeen: false` is for requests that only need the access check, such
+   * as comments and files: they do not mean that the user has seen the form.
+   */
+  async getAccessibleInstanceView(
+    instanceId: string,
+    userId: string,
+    options: { recordSeen?: boolean } = {},
+  ): Promise<WorkflowInstanceView> {
+    const state = await this.loadAuthorizedInstanceState(instanceId, userId, options)
     return this.toAccessibleView(state)
   }
 
@@ -1097,12 +1137,16 @@ export class WorkflowInstanceService {
    * `expectedDateUpdated` is the version the client worked from (null: never
    * modified). Any other stored version is refused, so nobody overwrites or
    * decides on data they have not seen. Undefined skips the check.
+   *
+   * With `recordSeen: false` the read receipt is neither read nor written and
+   * `changedSinceSeen` stays empty.
    */
   private async loadAuthorizedInstanceState(
     instanceId: string,
     userId: string,
-    expectedDateUpdated?: string | null,
+    options: { expectedDateUpdated?: string | null; recordSeen?: boolean } = {},
   ): Promise<WorkflowInstanceView> {
+    const { expectedDateUpdated, recordSeen = true } = options
     const instance = await this.loadInstanceRecord(instanceId)
     const rawSchemaVersion = ensurePlainObject(instance.template_raw_schema_version_id, 'Missing raw schema version relation on workflow instance.')
     const template = ensurePlainObject(instance.template_id, 'Missing template relation on workflow instance.')
@@ -1140,12 +1184,14 @@ export class WorkflowInstanceService {
     // Read-receipt tracking is best-effort: it must never break the view,
     // e.g. on deployments where the instance_view collection is missing.
     let changedSinceSeen: ChangedSinceSeen = { seenAt: null, fields: [] }
-    try {
-      const lastSeenAt = await this.loadInstanceLastSeenAt(instanceId, userId)
-      changedSinceSeen = this.buildChangedSinceSeen(instance, draftPayload, formData, accessContext, userId, lastSeenAt)
-      await this.recordInstanceSeenAt(instanceId, userId)
-    } catch {
-      changedSinceSeen = { seenAt: null, fields: [] }
+    if (recordSeen) {
+      try {
+        const receipt = await this.loadInstanceReceipt(instanceId, userId)
+        changedSinceSeen = this.buildChangedSinceSeen(instance, draftPayload, formData, accessContext, userId, receipt.lastSeenAt)
+        await this.recordInstanceSeenAt(instanceId, userId, receipt.id)
+      } catch {
+        changedSinceSeen = { seenAt: null, fields: [] }
+      }
     }
 
     return {
@@ -1174,7 +1220,8 @@ export class WorkflowInstanceService {
     formData: Record<string, unknown>,
     expectedDateUpdated?: string | null,
   ): Promise<WorkflowInstanceView> {
-    const view = await this.loadAuthorizedInstanceState(instanceId, userId, expectedDateUpdated)
+    // The view returned at the end records that the user has seen the form.
+    const view = await this.loadAuthorizedInstanceState(instanceId, userId, { expectedDateUpdated, recordSeen: false })
 
     if (!view.accessContext.canSaveDraft) {
       throw new AppError(403, 'WORKFLOW_PERMISSION_DENIED', 'You do not have permission to save this form.')
@@ -1191,7 +1238,7 @@ export class WorkflowInstanceService {
 
     const changedFields = buildChangedFields(view.formData, sanitizedFormData)
     if (Object.keys(changedFields).length === 0) {
-      return this.toAccessibleView(view)
+      return this.getAccessibleInstanceView(instanceId, userId)
     }
 
     const historyEntry: Record<string, unknown> = {
@@ -1233,7 +1280,10 @@ export class WorkflowInstanceService {
       expectedDateUpdated?: string | null
     },
   ): Promise<WorkflowTransitionResult> {
-    const view = await this.loadAuthorizedInstanceState(instanceId, userId, options.expectedDateUpdated)
+    const view = await this.loadAuthorizedInstanceState(instanceId, userId, {
+      expectedDateUpdated: options.expectedDateUpdated,
+      recordSeen: false,
+    })
     const instance = view.instance
     const completeSubmittedFormData = (): Record<string, unknown> | undefined =>
       options.formData
@@ -1487,6 +1537,7 @@ export class WorkflowInstanceService {
           'user_created',
           'current_step_index',
           'actors',
+          'state_history',
           'is_closed',
           'closed_at',
           'template_id.id',
@@ -1507,14 +1558,11 @@ export class WorkflowInstanceService {
       throw new AppError(404, 'WORKFLOW_INSTANCE_NOT_FOUND', 'Workflow instance was not found.')
     }
 
-    const instanceWithHistory = await this.attachHistoryField(instanceId, instance)
-
     return {
-      ...instanceWithHistory,
-      is_closed: normalizeWorkflowInstanceClosedFlag(instanceWithHistory.is_closed),
-      closed_at: typeof instanceWithHistory.closed_at === 'string'
-        ? markAsUtc(instanceWithHistory.closed_at)
-        : instanceWithHistory.closed_at,
+      ...instance,
+      state_history: Array.isArray(instance.state_history) ? instance.state_history.filter(isRecord) : [],
+      is_closed: normalizeWorkflowInstanceClosedFlag(instance.is_closed),
+      closed_at: typeof instance.closed_at === 'string' ? markAsUtc(instance.closed_at) : instance.closed_at,
     }
   }
 
@@ -1535,41 +1583,29 @@ export class WorkflowInstanceService {
     }
   }
 
-  private async loadInstanceLastSeenAt(instanceId: string, userId: string): Promise<string | null> {
-    const payload = await this.directusApiClient.readJson<{ data?: Array<{ last_seen_at?: unknown }> }>(
+  private async loadInstanceReceipt(instanceId: string, userId: string): Promise<{ id: string; lastSeenAt: string | null }> {
+    const payload = await this.directusApiClient.readJson<{ data?: Array<{ id?: unknown; last_seen_at?: unknown }> }>(
       '/items/instance_view',
       {
         query: {
           'filter[instance_id][_eq]': instanceId,
           'filter[user_id][_eq]': userId,
-          fields: 'last_seen_at',
+          fields: 'id,last_seen_at',
           limit: 1,
         },
       },
       'Failed to load instance view receipt',
     )
-    const raw = Array.isArray(payload.data) ? payload.data[0]?.last_seen_at : null
-    return typeof raw === 'string' && raw.trim().length > 0 ? markAsUtc(raw) : null
+    const receipt = Array.isArray(payload.data) ? payload.data[0] : undefined
+    const lastSeenAt = receipt?.last_seen_at
+    return {
+      id: receipt?.id != null ? String(receipt.id) : '',
+      lastSeenAt: typeof lastSeenAt === 'string' && lastSeenAt.trim().length > 0 ? markAsUtc(lastSeenAt) : null,
+    }
   }
 
-  private async recordInstanceSeenAt(instanceId: string, userId: string): Promise<void> {
+  private async recordInstanceSeenAt(instanceId: string, userId: string, existingId: string): Promise<void> {
     const now = new Date().toISOString()
-    const payload = await this.directusApiClient.readJson<{ data?: Array<{ id?: unknown }> }>(
-      '/items/instance_view',
-      {
-        query: {
-          'filter[instance_id][_eq]': instanceId,
-          'filter[user_id][_eq]': userId,
-          fields: 'id',
-          limit: 1,
-        },
-      },
-      'Failed to load instance view receipt',
-    )
-    const existingId = Array.isArray(payload.data) && payload.data[0]?.id != null
-      ? String(payload.data[0]?.id)
-      : ''
-
     if (existingId) {
       const response = await this.directusApiClient.request(`/items/instance_view/${encodeURIComponent(existingId)}`, {
         method: 'PATCH',
@@ -1678,71 +1714,6 @@ export class WorkflowInstanceService {
     }
 
     return mergedData
-  }
-
-  private async attachHistoryField(instanceId: string, instance: RawRecord): Promise<RawRecord> {    // A két history-mező független — párhuzamosan töltjük, 2 RTT helyett ~1.
-    const [instanceHistory, stateHistory] = await Promise.all([
-      this.tryLoadHistoryField(instanceId, 'instance_history'),
-      this.tryLoadHistoryField(instanceId, 'state_history'),
-    ])
-
-    if (instanceHistory !== null) {
-      return {
-        ...instance,
-        instance_history: instanceHistory,
-      }
-    }
-
-    if (stateHistory !== null) {
-      return {
-        ...instance,
-        state_history: stateHistory,
-      }
-    }
-
-    return {
-      ...instance,
-      state_history: [],
-    }
-  }
-
-  private async tryLoadHistoryField(
-    instanceId: string,
-    fieldName: 'instance_history' | 'state_history',
-  ): Promise<Array<Record<string, unknown>> | null> {
-    try {
-      const response = await this.directusApiClient.request(`/items/instance/${encodeURIComponent(instanceId)}`, {
-        query: {
-          fields: `id,${fieldName}`,
-        },
-      })
-
-      await assertDirectusOk(response, 'Workflow instance fetch failed')
-      const payload = (await response.json()) as { data?: RawRecord }
-      const rawHistory = payload.data?.[fieldName]
-
-      return Array.isArray(rawHistory)
-        ? rawHistory.filter((entry): entry is Record<string, unknown> => typeof entry === 'object' && entry !== null)
-        : []
-    } catch (error) {
-      if (this.isUnavailableHistoryFieldError(error, fieldName)) {
-        return null
-      }
-
-      throw error
-    }
-  }
-
-  private isUnavailableHistoryFieldError(error: unknown, fieldName: string): boolean {
-    if (!(error instanceof AppError) || error.code !== 'DIRECTUS_REQUEST_FAILED') {
-      return false
-    }
-
-    const normalizedMessage = error.message.toLowerCase()
-    const normalizedFieldName = fieldName.toLowerCase()
-
-    return normalizedMessage.includes(normalizedFieldName)
-      && (normalizedMessage.includes('does not exist') || normalizedMessage.includes('permission to access field'))
   }
 
   private async patchInstance(

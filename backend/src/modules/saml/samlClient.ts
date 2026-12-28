@@ -1,4 +1,4 @@
-import { SAML, ValidateInResponseTo, generateServiceProviderMetadata, type Profile } from '@node-saml/node-saml'
+import { InMemoryCacheProvider, SAML, ValidateInResponseTo, generateServiceProviderMetadata, type Profile } from '@node-saml/node-saml'
 import { AppError } from '../../shared/errors.js'
 import type { SamlConfig } from './samlConfig.js'
 
@@ -24,6 +24,9 @@ export class SamlClient {
   private standardSaml: SAML | null = null
   private forcedSaml: SAML | null = null
   private initialized = false
+  // Shared by both clients: the response is checked by the standard one, also
+  // when the forced one sent the request.
+  private readonly requestIds = new InMemoryCacheProvider()
 
   constructor(private readonly config: SamlConfig, saml?: SAML) {
     if (saml) {
@@ -51,6 +54,7 @@ export class SamlClient {
       validateInResponseTo: this.config.validateInResponseTo
         ? ValidateInResponseTo.always
         : ValidateInResponseTo.never,
+      cacheProvider: this.requestIds,
       ...(this.config.spPrivateKey
         ? {
           privateKey: this.config.spPrivateKey,

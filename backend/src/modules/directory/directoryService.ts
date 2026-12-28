@@ -601,6 +601,30 @@ export class DirectoryService {
     return result
   }
 
+  /**
+   * The active tags of one kind the user belongs to. Uncached for the same
+   * reason as `resolveActiveMembersForTags`, and like there, a user who is
+   * not active belongs to no tag.
+   */
+  async listActiveTagIdsForUser(kind: DirectoryTagKind, userId: string): Promise<string[]> {
+    const config = TAG_MEMBER_JUNCTION[kind]
+    const payload = await this.directusApiClient.readJson<{ data?: Array<Record<string, unknown>> }>(
+      `/items/${config.collection}`,
+      {
+        query: {
+          fields: `${config.tagKey}.id`,
+          'filter[directus_user_id][id][_eq]': userId,
+          'filter[directus_user_id][status][_eq]': 'active',
+          [`filter[${config.tagKey}][is_active][_eq]`]: true,
+          limit: -1,
+        },
+      },
+      `Failed to load ${config.collection} memberships`,
+    )
+    const rows = Array.isArray(payload.data) ? payload.data : []
+    return Array.from(new Set(rows.map((row) => readRelationId(row[config.tagKey])).filter(Boolean)))
+  }
+
   /** Returns the subset of the given ids that belong to active directory users. */
   async resolveExistingActiveUserIds(userIds: string[]): Promise<Set<string>> {
     const wanted = new Set(userIds.map((id) => id.trim()).filter(Boolean))

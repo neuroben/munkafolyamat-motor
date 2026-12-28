@@ -65,7 +65,7 @@ describe('CommentService', () => {
 
     const result = await comments.listComments('instance-1', 'user-a')
 
-    expect(service.getAccessibleInstanceView).toHaveBeenCalledWith('instance-1', 'user-a')
+    expect(service.getAccessibleInstanceView).toHaveBeenCalledWith('instance-1', 'user-a', { recordSeen: false })
     expect(readJson).toHaveBeenCalledWith(
       '/items/instance_comment',
       expect.objectContaining({

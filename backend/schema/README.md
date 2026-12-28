@@ -6,6 +6,7 @@ A `schema.json` a teljes Directus/PostgreSQL adatmodell. A változásokat a Git 
 | --- | --- |
 | `schema.json` | Collectionök, mezők, kapcsolatok, egyedi mezőkorlátok, Studio-metaadatok |
 | `prepare.sql` | Az `instance.is_closed` JSON típusú oszlopát logikai típusúvá alakítja |
+| `backfill.sql` | Kitölti az `instance.participant_refs` mezőt a mező bevezetése előtti példányoknál |
 | `indexes.sql` | A Directus-séma által nem leírt összetett és lekérdezési indexek |
 | `migrate.mjs` | Ellenőrzés, alkalmazás, export |
 | `Dockerfile` | A migrátor Node-dal és PostgreSQL klienssel |
@@ -23,7 +24,7 @@ node backend/schema/migrate.mjs --check
 node --test backend/schema/schema.test.mjs
 ```
 
-A `--check` nem módosít semmit: kiírja az eltéréseket, és eltérésnél 1-es kilépési kódot ad. Az `--apply` lefuttatja a `prepare.sql` fájlt, a Directus `/schema/diff` és `/schema/apply` végpontjaival migrál, felteszi az indexeket, majd újra ellenőriz. A Directus verzió-, adatbázistípus- és hash-ellenőrzése bekapcsolva marad.
+A `--check` nem módosít semmit: kiírja az eltéréseket, és eltérésnél 1-es kilépési kódot ad. Az `--apply` lefuttatja a `prepare.sql` fájlt, a Directus `/schema/diff` és `/schema/apply` végpontjaival migrál, lefuttatja a `backfill.sql` fájlt, felteszi az indexeket, majd újra ellenőriz. A Directus verzió-, adatbázistípus- és hash-ellenőrzése bekapcsolva marad.
 
 A `schema.json` a Directus verziójához kötött. Directus-frissítés után az `export` vagy a `directus` mező átírása szükséges.
 

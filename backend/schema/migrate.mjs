@@ -88,6 +88,7 @@ export async function migrate(args = process.argv.slice(2)) {
     console.log('[schema] Schema applied.');
   } else console.log('[schema] Schema is up to date.');
   if (args.includes('--apply')) {
+    runSql('backfill.sql');
     runSql('indexes.sql');
     const remaining = summarizeDiff((await request('/schema/diff', target))?.diff);
     if (remaining.length) throw new Error(`Schema still differs after migration: ${remaining.join(', ')}`);

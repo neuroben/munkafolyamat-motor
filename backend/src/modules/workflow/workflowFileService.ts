@@ -55,7 +55,7 @@ export class WorkflowFileService {
       throw new AppError(400, 'MISSING_FILE', 'At least one file must be uploaded.')
     }
 
-    const view = await this.workflowInstanceService.getAccessibleInstanceView(instanceId, userId)
+    const view = await this.workflowInstanceService.getAccessibleInstanceView(instanceId, userId, { recordSeen: false })
     const topLevelFieldKey = getTopLevelWorkflowFieldKey(fieldPath)
     if (!view.accessContext.writableFieldKeys.includes(topLevelFieldKey)) {
       throw new AppError(403, 'WORKFLOW_PERMISSION_DENIED', 'You do not have permission to upload files to this field.')
@@ -138,7 +138,7 @@ export class WorkflowFileService {
     fieldPath: string,
     fileId: string,
   ): Promise<void> {
-    const view = await this.workflowInstanceService.getAccessibleInstanceView(instanceId, userId)
+    const view = await this.workflowInstanceService.getAccessibleInstanceView(instanceId, userId, { recordSeen: false })
     const topLevelFieldKey = getTopLevelWorkflowFieldKey(fieldPath)
     if (!view.accessContext.writableFieldKeys.includes(topLevelFieldKey)) {
       throw new AppError(403, 'WORKFLOW_PERMISSION_DENIED', 'You do not have permission to delete files from this field.')
@@ -170,7 +170,7 @@ export class WorkflowFileService {
     fileId: string,
     inline = false,
   ): Promise<{ upstreamPath: string }> {
-    const view = await this.workflowInstanceService.getAccessibleInstanceView(instanceId, userId)
+    const view = await this.workflowInstanceService.getAccessibleInstanceView(instanceId, userId, { recordSeen: false })
     const topLevelFieldKey = getTopLevelWorkflowFieldKey(fieldPath)
     const fieldPermission = view.accessContext.permissionMap[topLevelFieldKey]
     if (fieldPermission !== 'read' && fieldPermission !== 'write') {

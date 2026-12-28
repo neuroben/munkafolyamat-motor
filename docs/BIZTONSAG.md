@@ -66,6 +66,7 @@ Az indításkor a backend a címtárral ellenőriz minden hozzárendelést. Ha a
 A példány az indításkor szerepenként tárolja a kiosztás forrását (`actors.states[].roleAssignmentSources`).
 
 - A csoporthoz, szervezeti egységhez vagy projekthez rendelt szerepek minden olvasáskor az aktuális tagság szerint oldódnak fel, gyorsítótár nélkül. Aki belép, azonnal hozzáfér, aki kilép, azonnal elveszíti a hozzáférést.
+- A Feladatok lista az adatbázisban csak előszűr a `participant_refs` mezővel, a felhasználó aktuális címkéi szerint. Minden találatra ugyanaz a hozzáférési szabály fut le, ezért a kilépett tag példányai nem jelennek meg.
 - A rögzített jóváhagyások érvényesek maradnak, az előzmények nem íródnak át.
 - Inaktív címke senkire nem oldódik fel. Ismeretlen címke vagy címtárhiba esetén a címkés szerep üres.
 - A név szerinti (`user`) kiosztás az indításkori listát használja. Forrásadat nélküli példány szintén.

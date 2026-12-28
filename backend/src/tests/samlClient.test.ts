@@ -62,6 +62,19 @@ describe('SamlClient login requests', () => {
 
     expect(xml).not.toContain('ForceAuthn="true"')
   })
+
+  it.each([true, false])('recognises the answer to its own request (forced: %s)', async (forceAuthn) => {
+    const client = new SamlClient({ ...loadConfigWithMockIdp(), validateInResponseTo: true })
+    const { url } = await client.getLoginUrl('relay-token', forceAuthn)
+    const requestId = /\bID="([^"]+)"/.exec(decodeAuthnRequest(url))?.[1] ?? ''
+    const respondTo = (id: string) => client.validateResponse(Buffer.from(
+      `<samlp:Response xmlns:samlp="urn:oasis:names:tc:SAML:2.0:protocol" ID="_r" Version="2.0" InResponseTo="${id}"/>`,
+    ).toString('base64'))
+
+    // The unsigned answer is refused either way, but only a foreign one for its request id.
+    await expect(respondTo('_foreign')).rejects.toThrow('InResponseTo is not valid')
+    await expect(respondTo(requestId)).rejects.toThrow(/signature/i)
+  })
 })
 
 describe('SamlClient SP metadata', () => {

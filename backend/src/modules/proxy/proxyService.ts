@@ -9,6 +9,16 @@ import { buildUpstreamUrl } from '../../shared/url.js'
 import type { DirectusTokenProvider } from '../directus/directusTokenProvider.js'
 import type { ProxyAuthMode } from './routePolicy.js'
 
+/**
+ * Fastify parses JSON bodies. Written out again they can differ in length from
+ * what the client sent, so the caller has to correct the Content-Length.
+ */
+const serializeParsedBody = (body: unknown): unknown => {
+  const isParsedJson = typeof body === 'object' && body !== null
+    && !(body instanceof Uint8Array) && !(body instanceof Readable)
+  return isParsedJson ? JSON.stringify(body) : body
+}
+
 export class ProxyService {
   constructor(
     private readonly tokenProvider: DirectusTokenProvider,
@@ -24,6 +34,10 @@ export class ProxyService {
     const targetUrl = buildUpstreamUrl(route.targetBaseUrl, route.upstreamPath)
     const transport = targetUrl.protocol === 'https:' ? https : http
     const { headers, usedAdminAuthorization } = await this.buildUpstreamHeaders(request, targetUrl, route.authMode)
+    const requestBody = serializeParsedBody(request.body)
+    if (requestBody !== request.body && headers['content-length'] !== undefined) {
+      headers['content-length'] = String(Buffer.byteLength(requestBody as string))
+    }
 
     reply.hijack()
 
@@ -79,7 +93,6 @@ export class ProxyService {
         return
       }
 
-      const requestBody = request.body
       if (Buffer.isBuffer(requestBody) || typeof requestBody === 'string' || requestBody instanceof Uint8Array) {
         proxyRequest.end(requestBody)
         return
@@ -88,11 +101,6 @@ export class ProxyService {
       if (requestBody instanceof Readable) {
         requestBody.on('error', finish((error) => reject(error ?? new Error('Request body stream failed.'))))
         requestBody.pipe(proxyRequest)
-        return
-      }
-
-      if (requestBody && typeof requestBody === 'object') {
-        proxyRequest.end(JSON.stringify(requestBody))
         return
       }
 
